@@ -178,8 +178,11 @@
         </div>
         <div class="tl-footer-bottom">
           <div class="tl-container tl-footer-bottom-inner">
-            <img src="/assets/ulife-logo-white.svg" alt="Ulife.vn" />
-            <span>Copyright © 2014-2026 Ulife.vn All Rights Reserved. Hệ sinh thái Thời trang, Mỹ phẩm, Gia dụng &amp; Du lịch trải nghiệm. &nbsp;|&nbsp; <a href="/admin" style="color:#FDE68A;font-weight:600">Quản trị CMS</a></span>
+            <img src="/assets/ulife-logo-white.svg" alt="Ulife.site" />
+            <div class="tl-footer-copy">
+              <div>Copyright © 2014-2026 Ulife.site All Rights Reserved.</div>
+              <div>Nội dung và hình ảnh trên website do con người sáng tạo, có thể được hỗ trợ bởi AI.</div>
+            </div>
           </div>
         </div>
       </footer>

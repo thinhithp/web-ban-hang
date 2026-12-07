@@ -172,21 +172,23 @@ function renderShell({ db, headHtml, breadcrumbs = [], bodyHtml, activePath = ''
           </ul>
         </div>
         <div class="tl-footer-col">
-          <h3>SEO &amp; HỆ THỐNG</h3>
+          <h3>HỖ TRỢ KHÁCH HÀNG</h3>
           <ul>
             <li><a href="/gio-hang">Giỏ hàng &amp; Thanh toán</a></li>
             <li><a href="/tra-cuu-don-hang">Tra cứu đơn hàng</a></li>
-            <li><a href="/sitemap.xml">XML Sitemap</a></li>
-            <li><a href="/llms.txt">LLMs.txt (GEO)</a></li>
-            <li><a href="/admin">Cổng quản trị CMS</a></li>
+            <li><a href="/uu-dai-online">Ưu đãi Hot Online</a></li>
+            <li><a href="/tin-tuc">Tin tức &amp; Chính sách</a></li>
           </ul>
         </div>
       </div>
     </div>
     <div class="tl-footer-bottom">
       <div class="tl-container tl-footer-bottom-inner">
-        <img src="/assets/ulife-logo-white.svg" alt="${escapeHtml(settings.brandName || 'Ulife.vn')}" />
-        <span>© ${new Date().getFullYear()} ${escapeHtml(settings.brandName || 'Ulife.vn')} All Rights Reserved. &nbsp;|&nbsp; <a href="/sitemap.xml" style="color:#fff">Sitemap</a> &nbsp;|&nbsp; <a href="/llms.txt" style="color:#fff">LLMs.txt</a> &nbsp;|&nbsp; <a href="/admin" style="color:#FDE68A;font-weight:600">Quản trị CMS</a></span>
+        <img src="/assets/ulife-logo-white.svg" alt="Ulife.site" />
+        <div class="tl-footer-copy">
+          <div>Copyright © 2014-2026 Ulife.site All Rights Reserved.</div>
+          <div>Nội dung và hình ảnh trên website do con người sáng tạo, có thể được hỗ trợ bởi AI.</div>
+        </div>
       </div>
     </div>
   </footer>

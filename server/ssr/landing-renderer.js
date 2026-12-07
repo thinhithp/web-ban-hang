@@ -706,7 +706,7 @@ function renderLandingPageHtml(db, lpInput, product = null, opts = {}) {
         </div>
       </div>
       <div class="lp-footer-bottom">
-        <span>© ${new Date().getFullYear()} ${escapeHtml(settings.brandName || 'Ulife.vn')} — Powered by Ulife CMS</span>
+        <span>Copyright © 2014-2026 Ulife.site All Rights Reserved.<br />Nội dung và hình ảnh trên website do con người sáng tạo, có thể được hỗ trợ bởi AI.</span>
         <span><a href="#lp-hero">↑ Lên đầu trang</a></span>
       </div>
     </div>
