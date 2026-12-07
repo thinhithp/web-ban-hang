@@ -153,6 +153,23 @@
       border: 1px solid var(--tl-border-light); border-radius: 12px;
     }
     .pin-shop-row img { width: 50px; height: 66px; object-fit: cover; border-radius: 8px; }
+
+    @media (max-width: 820px) {
+      .pin-top-bar { position: static; padding: 10px 0 14px; gap: 10px; }
+      .pin-search-pill { min-width: 0; max-width: 100%; width: 100%; height: 38px; }
+      .pin-chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+      .pin-chip { white-space: nowrap; flex-shrink: 0; padding: 7px 13px; font-size: 12px; }
+      .pin-modal-backdrop { padding: 10px; }
+      .pin-modal { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; border-radius: 16px; }
+      .pin-modal-left { max-height: none; padding: 12px; }
+      .pin-modal-left img { max-height: 44vh; border-radius: 12px; }
+      .pin-modal-right { max-height: none; padding: 16px; }
+    }
+    @media (max-width: 520px) {
+      .pin-masonry { column-gap: 10px; }
+      .pin-card { margin-bottom: 12px; }
+      .pin-media { border-radius: 12px; }
+    }
   </style>
 </head>
 <body>

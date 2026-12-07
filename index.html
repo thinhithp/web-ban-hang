@@ -164,6 +164,67 @@
     .tl-about-inner { max-width: 1020px; margin: 0 auto; position: relative; padding: 0 40px; }
     .tl-about-inner h3 { font-size: 20px; font-weight: 700; margin-bottom: 16px; }
     .tl-about-inner p { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.92); }
+
+    /* Responsive Homepage */
+    @media (max-width: 1024px) {
+      .tl-hero-slide img { height: 420px; }
+      .tl-hero-overlay { padding: 0 40px; }
+      .tl-cat-grid { grid-template-columns: repeat(4, 1fr); }
+      .tl-cat-circle { width: 124px; height: 124px; }
+      .tl-prod-grid-5 { grid-template-columns: repeat(4, 1fr); }
+      .tl-dual-promo { grid-template-columns: 1fr; }
+      .tl-ulife-sec-grid { grid-template-columns: repeat(2, 1fr); }
+      .tl-value-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .tl-hero-wrap { padding: 0 0 20px; }
+      .tl-hero-slide img { height: 340px; }
+      .tl-hero-overlay {
+        background: linear-gradient(180deg, rgba(247,240,228,0.22) 0%, rgba(247,240,228,0.88) 48%, rgba(247,240,228,0.97) 100%);
+        justify-content: flex-end;
+        padding: 20px 18px 22px;
+      }
+      .tl-hero-badge { font-size: 10px; padding: 4px 10px; margin-bottom: 8px; }
+      .tl-hero-overlay h1 { font-size: 21px; line-height: 1.28; margin-bottom: 6px; max-width: 100%; }
+      .tl-hero-overlay p { font-size: 12.5px; line-height: 1.48; margin-bottom: 12px; max-width: 100%; }
+      .tl-hero-arrow { width: 32px; height: 32px; font-size: 16px; }
+      .tl-hero-arrow.prev { left: 8px; }
+      .tl-hero-arrow.next { right: 8px; }
+
+      .tl-section { padding: 20px 0 28px; }
+      .tl-cat-grid { grid-template-columns: repeat(3, 1fr); gap: 16px 10px; margin-top: 20px; }
+      .tl-cat-circle { width: 92px; height: 92px; }
+      .tl-cat-name { font-size: 12px; max-width: 105px; }
+
+      .tl-prod-grid-5 { grid-template-columns: repeat(2, 1fr); gap: 20px 10px; }
+      .tl-dual-card { grid-template-columns: 1fr; }
+      .tl-dual-copy { padding: 18px 18px; }
+      .tl-dual-copy h3 { font-size: 18px; }
+      .tl-dual-media { height: 190px; }
+
+      .tl-ulife-secondary { padding: 18px 14px; margin: 12px 0 28px; }
+      .tl-ulife-sec-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .tl-ulife-sec-head h2 { font-size: 16px; }
+      .tl-ulife-sec-grid { grid-template-columns: 1fr; gap: 14px; }
+
+      .tl-cert-section { padding: 32px 0; }
+      .tl-cert-grid { grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
+      .tl-cert-card { padding: 24px 18px; }
+      .tl-brands-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 24px 0 16px; }
+      .tl-brand-tile { height: 58px; font-size: 13px; letter-spacing: 0.8px; }
+      .tl-value-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px 0 32px; }
+      .tl-value-card { padding: 18px 12px; gap: 8px; }
+      .tl-about-banner { padding: 34px 0; }
+      .tl-about-inner { padding: 0 16px; }
+      .tl-about-inner h3 { font-size: 17px; }
+      .tl-about-inner p { font-size: 13px; line-height: 1.68; }
+    }
+    @media (max-width: 420px) {
+      .tl-hero-slide img { height: 310px; }
+      .tl-cat-circle { width: 82px; height: 82px; }
+      .tl-brands-grid { grid-template-columns: repeat(2, 1fr); }
+      .tl-value-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>

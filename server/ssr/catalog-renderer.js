@@ -61,7 +61,19 @@ function renderShell({ db, headHtml, breadcrumbs = [], bodyHtml, activePath = ''
     .ssr-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; }
     .ssr-btn-red { background: #C92127; color: #fff; }
     .ssr-btn-dark { background: #1A1A1A; color: #fff; }
-    @media (max-width: 768px) { .ssr-detail-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .ssr-main { padding: 14px 14px 44px; }
+      .ssr-h1 { font-size: 21px; }
+      .ssr-detail-grid { grid-template-columns: 1fr; gap: 20px; }
+      .ssr-specs th, .ssr-specs td { padding: 8px 10px; font-size: 13px; }
+      .ssr-btn { width: 100%; justify-content: center; }
+    }
+    @media (max-width: 560px) {
+      .ssr-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .ssr-card-body { padding: 10px; }
+      .ssr-card-title { font-size: 13px; }
+      .ssr-card-price { font-size: 14px; }
+    }
   </style>
 </head>
 <body>
