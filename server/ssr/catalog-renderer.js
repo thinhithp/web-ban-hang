@@ -1,6 +1,18 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
 const { safeParseJson } = require('../taxonomy');
 const { escapeHtml, resolveImgUrl, getSiteSettings, buildSeoHead, buildBreadcrumbSchema, buildFaqSchema } = require('./seo');
 const { sanitizeHtml } = require('../security');
+
+const SSR_ASSET_VER = (() => {
+  const h = crypto.createHash('md5');
+  for (const rel of ['styles/tokens.css', 'styles/global.css']) {
+    const p = path.resolve(__dirname, '..', '..', rel);
+    if (fs.existsSync(p)) h.update(fs.readFileSync(p));
+  }
+  return h.digest('hex').slice(0, 8);
+})();
 
 function formatVnd(num) {
   return Number(num || 0).toLocaleString('vi-VN') + 'đ';
@@ -28,8 +40,8 @@ function renderShell({ db, headHtml, breadcrumbs = [], bodyHtml, activePath = ''
 <html lang="vi">
 <head>
   ${headHtml}
-  <link rel="stylesheet" href="/styles/tokens.css" />
-  <link rel="stylesheet" href="/styles/global.css" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=${SSR_ASSET_VER}" />
+  <link rel="stylesheet" href="/styles/global.css?v=${SSR_ASSET_VER}" />
   <style>
     body { background: #fff; color: #1A1A1A; font-family: 'Be Vietnam Pro', sans-serif; }
     .ssr-main { max-width: 1205px; margin: 0 auto; padding: 18px 20px 60px; }

@@ -1,5 +1,6 @@
 const path = require('node:path');
 const fs = require('node:fs');
+const crypto = require('node:crypto');
 const { loadEnv } = require('./server/env');
 loadEnv(__dirname);
 
@@ -195,6 +196,14 @@ function createApp(customDbPath, options = {}) {
     'gallery.html', 'cart.html', 'news.html', 'stores.html', 'tracking.html'
   ];
 
+  // Compute short asset hash at startup so Cloudflare & mobile browsers immediately fetch updated CSS/JS after deploy
+  const assetHash = crypto.createHash('md5');
+  for (const rel of ['styles/tokens.css', 'styles/global.css', 'scripts/layout.js']) {
+    const p = path.join(ROOT_DIR, rel);
+    if (fs.existsSync(p)) assetHash.update(fs.readFileSync(p));
+  }
+  const assetVer = assetHash.digest('hex').slice(0, 8);
+
   function serveStorefrontHtml(fileName, res) {
     const filePath = path.join(ROOT_DIR, fileName);
     if (!fs.existsSync(filePath)) return res.status(404).send('Not found');
@@ -204,6 +213,10 @@ function createApp(customDbPath, options = {}) {
       /(<script\s+src="scripts\/data\.js"><\/script>)/i,
       '$1\n  <script src="/api/public/bootstrap.js"></script>'
     );
+    // Auto cache-bust core CSS/JS for Cloudflare & mobile browsers
+    html = html
+      .replace(/href="styles\/(tokens|global)\.css"/gi, `href="styles/$1.css?v=${assetVer}"`)
+      .replace(/src="scripts\/layout\.js"/gi, `src="scripts/layout.js?v=${assetVer}"`);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=30, must-revalidate');
     res.send(html);
