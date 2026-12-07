@@ -190,12 +190,6 @@ function createApp(customDbPath, options = {}) {
     res.send(html);
   });
 
-  // Serve existing Ulife Storefront HTML pages with dynamic CMS bootstrap bridge injected!
-  const storefrontPages = [
-    'index.html', 'category.html', 'product.html', 'blog.html',
-    'gallery.html', 'cart.html', 'news.html', 'stores.html', 'tracking.html'
-  ];
-
   // Compute short asset hash at startup so Cloudflare & mobile browsers immediately fetch updated CSS/JS after deploy
   const assetHash = crypto.createHash('md5');
   for (const rel of ['styles/tokens.css', 'styles/global.css', 'scripts/layout.js']) {
@@ -204,28 +198,94 @@ function createApp(customDbPath, options = {}) {
   }
   const assetVer = assetHash.digest('hex').slice(0, 8);
 
-  function serveStorefrontHtml(fileName, res) {
+  function serveStorefrontHtml(fileName, req, res, canonicalPath = '/') {
     const filePath = path.join(ROOT_DIR, fileName);
     if (!fs.existsSync(filePath)) return res.status(404).send('Not found');
+    const settings = getSiteSettings(db);
+    const siteUrl = (settings.siteUrl || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
     let html = fs.readFileSync(filePath, 'utf8');
     // Inject live CMS data bridge right after scripts/data.js
     html = html.replace(
-      /(<script\s+src="scripts\/data\.js"><\/script>)/i,
-      '$1\n  <script src="/api/public/bootstrap.js"></script>'
+      /(<script\s+src="\/?scripts\/data\.js"><\/script>)/i,
+      '<script src="/scripts/data.js"></script>\n  <script src="/api/public/bootstrap.js"></script>'
     );
-    // Auto cache-bust core CSS/JS for Cloudflare & mobile browsers
+    // Normalize relative assets to root-absolute + auto cache-bust CSS/JS
     html = html
-      .replace(/href="styles\/(tokens|global)\.css"/gi, `href="styles/$1.css?v=${assetVer}"`)
-      .replace(/src="scripts\/layout\.js"/gi, `src="scripts/layout.js?v=${assetVer}"`);
+      .replace(/href="\/?styles\/(tokens|global)\.css"/gi, `href="/styles/$1.css?v=${assetVer}"`)
+      .replace(/src="\/?scripts\/layout\.js"/gi, `src="/scripts/layout.js?v=${assetVer}"`)
+      .replace(/src="assets\//gi, 'src="/assets/');
+    if (!/<link[^>]+rel=["']canonical["']/i.test(html)) {
+      const canonicalTag = `  <link rel="canonical" href="${siteUrl}${canonicalPath}" />\n`;
+      html = html.replace(/<\/head>/i, `${canonicalTag}</head>`);
+    }
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=30, must-revalidate');
     res.send(html);
   }
 
-  app.get('/', (_req, res) => serveStorefrontHtml('index.html', res));
-  for (const page of storefrontPages) {
-    app.get(`/${page}`, (_req, res) => serveStorefrontHtml(page, res));
-  }
+  // Clean SEO-friendly Storefront Routes (zero .html in URLs!)
+  app.get('/', (req, res) => serveStorefrontHtml('index.html', req, res, '/'));
+  app.get('/uu-dai-online', (req, res) => serveStorefrontHtml('category.html', req, res, '/uu-dai-online'));
+  app.get('/tim-kiem', (req, res) => serveStorefrontHtml('category.html', req, res, '/tim-kiem'));
+  app.get('/anh-dep', (req, res) => serveStorefrontHtml('gallery.html', req, res, '/anh-dep'));
+  app.get('/gio-hang', (req, res) => serveStorefrontHtml('cart.html', req, res, '/gio-hang'));
+  app.get('/tin-tuc', (req, res) => serveStorefrontHtml('news.html', req, res, '/tin-tuc'));
+  app.get('/cua-hang', (req, res) => serveStorefrontHtml('stores.html', req, res, '/cua-hang'));
+  app.get('/tra-cuu-don-hang', (req, res) => serveStorefrontHtml('tracking.html', req, res, '/tra-cuu-don-hang'));
+
+  // Legacy .html URLs -> 301 Permanent SEO Redirects to clean canonical URLs
+  const LEGACY_CAT_MAP = {
+    'thoi-trang': '/san-pham/quan-ao',
+    'quan-ao': '/san-pham/quan-ao',
+    'my-pham': '/san-pham/my-pham',
+    'gia-dung': '/san-pham/gia-dung',
+    'suc-khoe': '/san-pham/gia-dung/suc-khoe',
+    'tour-du-lich': '/san-pham/tour-du-lich',
+    'tour-trong-nuoc': '/san-pham/tour-du-lich/tour-trong-nuoc',
+    'tour-nuoc-ngoai': '/san-pham/tour-du-lich/tour-nuoc-ngoai',
+    'giao-duc': '/san-pham/giao-duc'
+  };
+
+  app.get('/index.html', (_req, res) => res.redirect(301, '/'));
+  app.get('/gallery.html', (_req, res) => res.redirect(301, '/anh-dep'));
+  app.get('/cart.html', (_req, res) => res.redirect(301, '/gio-hang'));
+  app.get('/news.html', (_req, res) => res.redirect(301, '/tin-tuc'));
+  app.get('/stores.html', (_req, res) => res.redirect(301, '/cua-hang'));
+  app.get('/tracking.html', (_req, res) => res.redirect(301, '/tra-cuu-don-hang'));
+
+  app.get('/category.html', (req, res) => {
+    const q = String(req.query.q || '').trim();
+    if (q) return res.redirect(301, `/tim-kiem?q=${encodeURIComponent(q)}`);
+    if (req.query.online) return res.redirect(301, '/uu-dai-online');
+    const cat = String(req.query.cat || '').trim().toLowerCase();
+    if (cat) {
+      if (LEGACY_CAT_MAP[cat]) return res.redirect(301, LEGACY_CAT_MAP[cat]);
+      const taxNode = tax.getBySlug('product', cat);
+      if (taxNode && taxNode.path) return res.redirect(301, taxNode.path);
+    }
+    return res.redirect(301, '/san-pham');
+  });
+
+  app.get('/product.html', (req, res) => {
+    const id = String(req.query.id || '').trim();
+    if (id) {
+      const prod = db.prepare('SELECT slug FROM products WHERE id = ? OR slug = ? LIMIT 1').get(id, id);
+      if (prod && prod.slug) return res.redirect(301, `/san-pham/chi-tiet/${encodeURIComponent(prod.slug)}`);
+    }
+    return res.redirect(301, '/san-pham');
+  });
+
+  app.get('/blog.html', (req, res) => {
+    const id = String(req.query.id || '').trim();
+    if (id) {
+      const post = db.prepare('SELECT slug FROM posts WHERE id = ? OR slug = ? LIMIT 1').get(id, id);
+      if (post && post.slug) return res.redirect(301, `/blog/bai-viet/${encodeURIComponent(post.slug)}`);
+    }
+    const topic = String(req.query.topic || '').trim().toLowerCase();
+    if (topic === 'phoi-do') return res.redirect(301, '/blog/phoi-do');
+    if (topic === 'cam-nang') return res.redirect(301, '/blog/cam-nang');
+    return res.redirect(301, '/blog');
+  });
 
   return { app, db };
 }

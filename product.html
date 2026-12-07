@@ -290,9 +290,9 @@
 
   <main class="tl-container">
     <nav class="tl-breadcrumb" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a>
+      <a href="/">Trang chủ</a>
       <span class="sep">|</span>
-      <a href="category.html" id="pdp-cat-link">Danh mục Ulife</a>
+      <a href="/san-pham" id="pdp-cat-link">Danh mục Ulife</a>
       <span class="sep">|</span>
       <span class="current" id="pdp-bread-name">Áo khoác chần bông nữ cổ cao siêu nhẹ</span>
     </nav>
@@ -549,7 +549,7 @@
         size: selectedSize,
         qty
       });
-      if (buyNow) window.location.href = 'cart.html';
+      if (buyNow) window.location.href = '/gio-hang';
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -558,7 +558,7 @@
       document.title = `${currentProd.name} | Ulife.vn`;
 
       document.getElementById('pdp-cat-link').textContent = currentProd.subCategory;
-      document.getElementById('pdp-cat-link').href = `category.html?cat=${currentProd.group || currentProd.category}`;
+      document.getElementById('pdp-cat-link').href = currentProd.taxonomyPath || '/san-pham';
       document.getElementById('pdp-bread-name').textContent = currentProd.name;
       document.getElementById('pdp-title').textContent = currentProd.name;
       document.getElementById('pdp-sku').textContent = `SKU: ${currentProd.sku}`;

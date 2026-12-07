@@ -307,6 +307,24 @@ async function runTests() {
     assert.equal(health.data.ok, true);
     assert.equal(health.data.status, 'healthy');
 
+    // Clean SEO URLs & 301 Redirects from legacy .html links
+    for (const cleanRoute of ['/uu-dai-online', '/tim-kiem?q=ao', '/anh-dep', '/gio-hang', '/tin-tuc', '/cua-hang', '/tra-cuu-don-hang']) {
+      const r = await req(cleanRoute);
+      assert.equal(r.status, 200, `Clean route ${cleanRoute} must return 200`);
+      assert.ok(r.data.includes('rel="canonical"'), `Clean route ${cleanRoute} must include canonical link`);
+    }
+    const redirCat = await fetch(`${base}/category.html?cat=thoi-trang`, { redirect: 'manual' });
+    assert.equal(redirCat.status, 301);
+    assert.equal(redirCat.headers.get('location'), '/san-pham/quan-ao');
+
+    const redirProd = await fetch(`${base}/product.html?id=UL-NAM-DT01`, { redirect: 'manual' });
+    assert.equal(redirProd.status, 301);
+    assert.ok((redirProd.headers.get('location') || '').startsWith('/san-pham/chi-tiet/'));
+
+    const redirCart = await fetch(`${base}/cart.html`, { redirect: 'manual' });
+    assert.equal(redirCart.status, 301);
+    assert.equal(redirCart.headers.get('location'), '/gio-hang');
+
     // Rate limiter unit verification (always test regardless of outer DISABLE_RATE_LIMIT)
     const prevDisableRl = process.env.DISABLE_RATE_LIMIT;
     delete process.env.DISABLE_RATE_LIMIT;

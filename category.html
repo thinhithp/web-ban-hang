@@ -109,7 +109,7 @@
 
   <main class="tl-container">
     <nav class="tl-breadcrumb" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a>
+      <a href="/">Trang chủ</a>
       <span class="sep">|</span>
       <span class="current" id="plp-breadcrumb">Tất cả sản phẩm &amp; Tour du lịch Ulife</span>
     </nav>
@@ -198,7 +198,7 @@
           <h2>Hệ Sinh Thái Sản Phẩm &amp; Trải Nghiệm Ulife</h2>
           <p>Ulife mang đến giải pháp mua sắm toàn diện cho cuộc sống hiện đại: từ thời trang giữ ấm siêu nhẹ, áo chống nắng UPF50+, mỹ phẩm skincare dưỡng da chuẩn Nhật, đồ gia dụng tối giản đến các gói Tour du lịch Nhật Bản, Sa Pa, Phú Quốc, Đà Lạt được thiết kế trọn gói minh bạch.</p>
           <h3>Gợi Ý Điểm Đến &amp; Sản Phẩm Phù Hợp Theo Mùa</h3>
-          <p>Bạn có thể tham khảo chuyên mục <a href="blog.html" style="color:var(--tl-red);font-weight:600;">Blog Du Lịch Ulife</a> và <a href="gallery.html" style="color:var(--tl-red);font-weight:600;">Thư Viện Ảnh Đẹp</a> để xem gợi ý phối đồ 3 lớp đi Sa Pa / Nhật Bản hay combo kem chống nắng đi Phú Quốc trước khi đặt hàng.</p>
+          <p>Bạn có thể tham khảo chuyên mục <a href="/blog" style="color:var(--tl-red);font-weight:600;">Blog Du Lịch Ulife</a> và <a href="/anh-dep" style="color:var(--tl-red);font-weight:600;">Thư Viện Ảnh Đẹp</a> để xem gợi ý phối đồ 3 lớp đi Sa Pa / Nhật Bản hay combo kem chống nắng đi Phú Quốc trước khi đặt hàng.</p>
         </div>
       </section>
     </div>
@@ -220,7 +220,7 @@
       const params = new URLSearchParams(window.location.search);
       const qCat = params.get('cat');
       const qTarget = params.get('target');
-      const qOnline = params.get('online');
+      const qOnline = params.get('online') || (window.location.pathname === '/uu-dai-online' ? '1' : '');
       const qSearch = (params.get('q') || '').trim().toLowerCase();
 
       if (qCat) {

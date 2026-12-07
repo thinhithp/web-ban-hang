@@ -33,7 +33,7 @@ function renderShell({ db, headHtml, breadcrumbs = [], bodyHtml, activePath = ''
     { label: 'TOUR DU LỊCH', href: '/san-pham/tour-du-lich' },
     { label: 'GIÁO DỤC', href: '/san-pham/giao-duc' },
     { label: 'BLOG SEO/GEO', href: '/blog' },
-    { label: 'LOOKBOOK', href: '/gallery.html' }
+    { label: 'LOOKBOOK', href: '/anh-dep' }
   ];
 
   return `<!DOCTYPE html>
@@ -90,7 +90,7 @@ function renderShell({ db, headHtml, breadcrumbs = [], bodyHtml, activePath = ''
 </head>
 <body>
   <div class="tl-announcement">
-    <a href="/category.html?online=1">
+    <a href="/uu-dai-online">
       <span>${escapeHtml((settings.brandName || 'ULIFE.VN').toUpperCase())} — ${escapeHtml(settings.tagline || 'THỜI TRANG • MỸ PHẨM • ĐỒ GIA DỤNG • TOUR DU LỊCH & GIÁO DỤC')}</span>
       <span>&lt;&lt; KHÁM PHÁ NGAY &gt;&gt;</span>
     </a>
@@ -101,7 +101,7 @@ function renderShell({ db, headHtml, breadcrumbs = [], bodyHtml, activePath = ''
         <a class="tl-logo" href="/" title="${escapeHtml(settings.brandName || 'Ulife.vn')}">
           <img src="/assets/ulife-logo.svg" alt="${escapeHtml(settings.brandName || 'Ulife.vn')}" />
         </a>
-        <form class="tl-search-form" id="ssr-search-form" action="/category.html" method="GET">
+        <form class="tl-search-form" id="ssr-search-form" action="/tim-kiem" method="GET">
           <input type="text" name="q" placeholder="Tìm thời trang, mỹ phẩm, đồ gia dụng, tour du lịch..." autocomplete="off" />
           <button class="tl-search-btn" type="submit" aria-label="Tìm kiếm">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -111,7 +111,7 @@ function renderShell({ db, headHtml, breadcrumbs = [], bodyHtml, activePath = ''
           </button>
         </form>
         <div class="tl-header-actions">
-          <a class="tl-action-link" href="/cart.html" title="Giỏ hàng Ulife">
+          <a class="tl-action-link" href="/gio-hang" title="Giỏ hàng Ulife">
             <svg width="23" height="22" viewBox="0 0 24 24" fill="none">
               <path d="M3 9H21L19.2 20H4.8L3 9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
               <path d="M8 9L10.5 3.5M16 9L13.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
@@ -151,7 +151,7 @@ function renderShell({ db, headHtml, breadcrumbs = [], bodyHtml, activePath = ''
             <li><a href="/san-pham/tour-du-lich">Tour du lịch trọn gói Ulife</a></li>
             <li><a href="/san-pham/giao-duc">Khóa học &amp; Tư vấn Giáo dục</a></li>
             <li><a href="/blog">Blog Cẩm nang SEO/GEO</a></li>
-            <li><a href="/gallery.html">Bộ sưu tập Lookbook</a></li>
+            <li><a href="/anh-dep">Bộ sưu tập Lookbook</a></li>
           </ul>
         </div>
         <div class="tl-footer-col">
@@ -168,13 +168,14 @@ function renderShell({ db, headHtml, breadcrumbs = [], bodyHtml, activePath = ''
           <ul>
             <li>Hotline: <strong>${escapeHtml(settings.hotline || '024 7308 2882')}</strong></li>
             <li>Email: ${escapeHtml(settings.email || 'cskh@ulife.vn')}</li>
-            <li>Địa chỉ: ${escapeHtml(settings.address || 'Hà Nội')}</li>
+            <li><a href="/cua-hang">Hệ thống cửa hàng</a></li>
           </ul>
         </div>
         <div class="tl-footer-col">
           <h3>SEO &amp; HỆ THỐNG</h3>
           <ul>
-            <li><a href="/cart.html">Giỏ hàng &amp; Thanh toán</a></li>
+            <li><a href="/gio-hang">Giỏ hàng &amp; Thanh toán</a></li>
+            <li><a href="/tra-cuu-don-hang">Tra cứu đơn hàng</a></li>
             <li><a href="/sitemap.xml">XML Sitemap</a></li>
             <li><a href="/llms.txt">LLMs.txt (GEO)</a></li>
             <li><a href="/admin">Cổng quản trị CMS</a></li>
@@ -343,10 +344,91 @@ function renderProductDetailPage(db, tax, slug) {
           ${product.compare_price > product.sale_price ? `<span style="margin-left:10px;text-decoration:line-through;color:#8C8C8C">${formatVnd(product.compare_price)}</span>` : ''}
         </div>
         <p style="margin-bottom:18px;color:#374151">${escapeHtml(product.short_description || '')}</p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px">
-          ${lp ? `<a class="ssr-btn ssr-btn-red" href="/lp/${escapeHtml(lp.slug)}">✦ Mở Landing Page Chuyên Sâu</a>` : ''}
-          <a class="ssr-btn ssr-btn-dark" href="/product.html?id=${escapeHtml(product.id)}">Xem trên giao diện cửa hàng</a>
-        </div>
+        ${(() => {
+          const swatches = safeParseJson(product.swatches_json, []);
+          const sizes = safeParseJson(product.sizes_json, []);
+          const defaultColor = (swatches[0] && swatches[0].name) || 'Tiêu chuẩn';
+          const defaultSize = sizes[0] || 'Mặc định';
+          return `
+            ${swatches.length ? `
+              <div style="margin-bottom:12px">
+                <div style="font-size:12.5px;font-weight:700;margin-bottom:6px">Phiên bản / Màu sắc:</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px" id="ssr-swatches">
+                  ${swatches.map((sw, idx) => `<button type="button" class="ssr-chip ssr-opt-color" data-val="${escapeHtml(sw.name || 'Mặc định')}" data-img="${escapeHtml(resolveImgUrl(sw.img || product.main_img))}" style="${idx === 0 ? 'border-color:#C92127;color:#C92127;background:#FFF5F5' : ''}">${escapeHtml(sw.name || `Màu ${idx + 1}`)}</button>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+            ${sizes.length ? `
+              <div style="margin-bottom:16px">
+                <div style="font-size:12.5px;font-weight:700;margin-bottom:6px">Kích cỡ / Gói chọn:</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px" id="ssr-sizes">
+                  ${sizes.map((sz, idx) => `<button type="button" class="ssr-chip ssr-opt-size" data-val="${escapeHtml(sz)}" style="${idx === 0 ? 'border-color:#C92127;color:#C92127;background:#FFF5F5' : ''}">${escapeHtml(sz)}</button>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px">
+              <button type="button" class="ssr-btn ssr-btn-red" id="ssr-buy-now-btn">⚡ Mua ngay</button>
+              <button type="button" class="ssr-btn ssr-btn-dark" id="ssr-add-cart-btn">🛒 Thêm vào giỏ hàng</button>
+              ${lp ? `<a class="ssr-btn" style="background:#FFF5F5;color:#C92127;border:1px solid #FECACA" href="/lp/${escapeHtml(lp.slug)}">✦ Xem Landing Page</a>` : ''}
+            </div>
+            <div id="ssr-cart-msg" style="display:none;margin-bottom:14px;padding:10px 12px;border-radius:8px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;font-size:13px;font-weight:600"></div>
+            <script>
+              (function(){
+                var selectedColor = ${JSON.stringify(defaultColor)};
+                var selectedSize = ${JSON.stringify(defaultSize)};
+                var selectedImg = ${JSON.stringify(resolveImgUrl(product.main_img))};
+                document.querySelectorAll('.ssr-opt-color').forEach(function(btn){
+                  btn.addEventListener('click', function(){
+                    selectedColor = btn.dataset.val || selectedColor;
+                    if (btn.dataset.img) {
+                      selectedImg = btn.dataset.img;
+                      var mainImg = document.querySelector('.ssr-detail-img img');
+                      if (mainImg) mainImg.src = selectedImg;
+                    }
+                    document.querySelectorAll('.ssr-opt-color').forEach(function(b){ b.style.borderColor=''; b.style.color=''; b.style.background=''; });
+                    btn.style.borderColor='#C92127'; btn.style.color='#C92127'; btn.style.background='#FFF5F5';
+                  });
+                });
+                document.querySelectorAll('.ssr-opt-size').forEach(function(btn){
+                  btn.addEventListener('click', function(){
+                    selectedSize = btn.dataset.val || selectedSize;
+                    document.querySelectorAll('.ssr-opt-size').forEach(function(b){ b.style.borderColor=''; b.style.color=''; b.style.background=''; });
+                    btn.style.borderColor='#C92127'; btn.style.color='#C92127'; btn.style.background='#FFF5F5';
+                  });
+                });
+                function pushToCart(goCheckout) {
+                  var cart = [];
+                  try { cart = JSON.parse(localStorage.getItem('ulife_cart') || localStorage.getItem('tl_cart') || '[]'); } catch(e) {}
+                  if (!Array.isArray(cart)) cart = [];
+                  var item = {
+                    id: ${JSON.stringify(product.id)},
+                    slug: ${JSON.stringify(product.slug)},
+                    name: ${JSON.stringify(product.name)},
+                    price: ${Number(product.sale_price || 0)},
+                    comparePrice: ${Number(product.compare_price || 0)},
+                    img: selectedImg,
+                    color: selectedColor,
+                    size: selectedSize,
+                    qty: 1
+                  };
+                  var existing = cart.find(function(x){ return x.id === item.id && x.color === item.color && x.size === item.size; });
+                  if (existing) existing.qty = (Number(existing.qty) || 1) + 1;
+                  else cart.push(item);
+                  localStorage.setItem('ulife_cart', JSON.stringify(cart));
+                  var badge = document.getElementById('tl-cart-count');
+                  if (badge) badge.textContent = String(cart.reduce(function(s, x){ return s + (Number(x.qty) || 1); }, 0));
+                  if (goCheckout) { window.location.href = '/gio-hang'; return; }
+                  var box = document.getElementById('ssr-cart-msg');
+                  if (box) { box.style.display = 'block'; box.innerHTML = '✓ Đã thêm vào giỏ hàng! <a href="/gio-hang" style="text-decoration:underline;margin-left:6px;color:#065F46">Xem giỏ hàng &amp; Thanh toán →</a>'; }
+                }
+                var buyBtn = document.getElementById('ssr-buy-now-btn');
+                var addBtn = document.getElementById('ssr-add-cart-btn');
+                if (buyBtn) buyBtn.addEventListener('click', function(){ pushToCart(true); });
+                if (addBtn) addBtn.addEventListener('click', function(){ pushToCart(false); });
+              })();
+            </script>
+          `;
+        })()}
         <div class="ssr-subcats">
           ${tags.map(t => `<a class="ssr-chip" href="${t.scope === 'product' ? escapeHtml(t.path) : '#'}">#${escapeHtml(t.name)}</a>`).join('')}
         </div>

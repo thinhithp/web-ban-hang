@@ -12,82 +12,84 @@ window.TL_DATA = {
   },
 
   navItems: [
-    { label: 'Trang chủ', href: 'index.html' },
+    { label: 'Trang chủ', href: '/' },
     {
       label: 'Sản phẩm',
-      href: 'category.html',
+      href: '/san-pham',
       mega: [
         {
           title: 'Thời trang & Phụ kiện',
           links: [
-            { label: 'Tất cả Thời trang Ulife', href: 'category.html?cat=thoi-trang' },
-            { label: 'Áo khoác lông vũ & phao', href: 'category.html?cat=ao-phao' },
-            { label: 'Áo khoác lông cừu & Giữ nhiệt', href: 'category.html?cat=long-cuu' },
-            { label: 'Áo chống nắng UPF50+', href: 'category.html?cat=chong-nang' },
-            { label: 'Đồ lót & Giày thể thao', href: 'category.html?cat=giay-dep' }
+            { label: 'Tất cả Thời trang Ulife', href: '/san-pham/quan-ao' },
+            { label: 'Áo dài tay nam WarmMax', href: '/san-pham/quan-ao/ao/ao-dai-tay/ao-dai-tay-nam' },
+            { label: 'Áo khoác lông vũ & phao', href: '/san-pham/quan-ao/ao/ao-phao' },
+            { label: 'Áo khoác lông cừu & Giữ nhiệt', href: '/san-pham/quan-ao/ao/long-cuu' },
+            { label: 'Áo chống nắng UPF50+', href: '/san-pham/quan-ao/ao/chong-nang' },
+            { label: 'Đồ lót & Giày thể thao', href: '/san-pham/quan-ao/giay-dep' }
           ]
         },
         {
           title: 'Mỹ phẩm & Sức khỏe',
           links: [
-            { label: 'Tất cả Mỹ phẩm & Skincare', href: 'category.html?cat=my-pham' },
-            { label: 'Chống nắng SPF50+ & Serum C', href: 'product.html?id=UL-COS-01' },
-            { label: 'Tinh chất cấp ẩm Hyaluronic', href: 'product.html?id=UL-COS-02' },
-            { label: 'Sức khỏe & Hương thơm thư giãn', href: 'category.html?cat=suc-khoe' }
+            { label: 'Tất cả Mỹ phẩm & Skincare', href: '/san-pham/my-pham' },
+            { label: 'Chống nắng & Bảo vệ da', href: '/san-pham/my-pham/chong-nang-da' },
+            { label: 'Serum & Dưỡng ẩm chuyên sâu', href: '/san-pham/my-pham/serum-duong-am' },
+            { label: 'Sức khỏe & Hương thơm thư giãn', href: '/san-pham/gia-dung/suc-khoe' }
           ]
         },
         {
-          title: 'Đồ gia dụng & Tiện ích',
+          title: 'Đồ gia dụng & Giáo dục',
           links: [
-            { label: 'Tất cả Đồ gia dụng Ulife', href: 'category.html?cat=gia-dung' },
-            { label: 'Bình giữ nhiệt & Hộp cơm Bento', href: 'product.html?id=UL-HOM-01' },
-            { label: 'Chăn lông cừu cao cấp 2 mặt', href: 'product.html?id=40009901' },
-            { label: 'Máy khuếch tán & Khăn Cotton', href: 'product.html?id=UL-HOM-02' }
+            { label: 'Tất cả Đồ gia dụng Ulife', href: '/san-pham/gia-dung' },
+            { label: 'Sức khỏe & Tiện ích sống xanh', href: '/san-pham/gia-dung/suc-khoe' },
+            { label: 'Khóa học & Tư vấn Giáo dục', href: '/san-pham/giao-duc' },
+            { label: 'Ngoại ngữ & Du học Nhật Bản', href: '/san-pham/giao-duc/ngoai-ngu-du-hoc' }
           ]
         }
       ]
     },
     {
       label: 'U life',
-      href: 'blog.html',
+      href: '/blog',
       mega: [
         {
           title: 'Tour du lịch Ulife',
           links: [
-            { label: 'Tour du lịch trong nước', href: 'category.html?cat=tour-trong-nuoc' },
-            { label: 'Tour du lịch nước ngoài', href: 'category.html?cat=tour-nuoc-ngoai' }
+            { label: 'Tất cả Tour du lịch', href: '/san-pham/tour-du-lich' },
+            { label: 'Tour du lịch trong nước', href: '/san-pham/tour-du-lich/tour-trong-nuoc' },
+            { label: 'Tour du lịch nước ngoài', href: '/san-pham/tour-du-lich/tour-nuoc-ngoai' }
           ]
         },
         {
           title: 'Blog du lịch',
           links: [
-            { label: 'Cẩm nang & Kinh nghiệm', href: 'blog.html?topic=cam-nang' },
-            { label: 'Phối đồ du lịch', href: 'blog.html?topic=phoi-do' }
+            { label: 'Cẩm nang & Kinh nghiệm', href: '/blog/cam-nang' },
+            { label: 'Phối đồ du lịch', href: '/blog/phoi-do' }
           ]
         },
         {
           title: 'Ảnh đẹp',
           links: [
-            { label: 'Ảnh đẹp', href: 'gallery.html' }
+            { label: 'Thư viện Ảnh đẹp & Lookbook', href: '/anh-dep' }
           ]
         }
       ]
     },
-    { label: 'Ưu đãi Hot', href: 'category.html?online=1' },
-    { label: 'Tin tức', href: 'news.html' }
+    { label: 'Ưu đãi Hot', href: '/uu-dai-online' },
+    { label: 'Tin tức', href: '/tin-tuc' }
   ],
 
   categories: [
-    { name: 'Thời trang thu đông', img: 'assets/cat_0.png', cat: 'ao-phao' },
-    { name: 'Mỹ phẩm Skincare', img: 'assets/prod_cosmetic_1.jpg', cat: 'my-pham' },
-    { name: 'Đồ gia dụng', img: 'assets/prod_home_1.jpg', cat: 'gia-dung' },
-    { name: 'Giày thể thao', img: 'assets/cat_2.png', cat: 'giay-dep' },
-    { name: 'Áo chống nắng', img: 'assets/cat_3.png', cat: 'chong-nang' },
-    { name: 'Đồ lót êm ái', img: 'assets/cat_4.png', cat: 'do-lot' },
-    { name: 'Áo giữ nhiệt', img: 'assets/cat_5.png', cat: 'giu-nhiet' },
-    { name: 'Áo khoác lông cừu', img: 'assets/cat_1.png', cat: 'long-cuu' },
-    { name: 'Sức khỏe & Thư giãn', img: 'assets/prod_home_2.jpg', cat: 'suc-khoe' },
-    { name: 'Chăm sóc da chuyên sâu', img: 'assets/prod_cosmetic_2.jpg', cat: 'my-pham' }
+    { name: 'Thời trang thu đông', img: '/assets/cat_0.png', cat: 'ao-phao', href: '/san-pham/quan-ao/ao/ao-phao' },
+    { name: 'Mỹ phẩm Skincare', img: '/assets/prod_cosmetic_1.jpg', cat: 'my-pham', href: '/san-pham/my-pham' },
+    { name: 'Đồ gia dụng', img: '/assets/prod_home_1.jpg', cat: 'gia-dung', href: '/san-pham/gia-dung' },
+    { name: 'Giày thể thao', img: '/assets/cat_2.png', cat: 'giay-dep', href: '/san-pham/quan-ao/giay-dep' },
+    { name: 'Áo chống nắng', img: '/assets/cat_3.png', cat: 'chong-nang', href: '/san-pham/quan-ao/ao/chong-nang' },
+    { name: 'Đồ lót êm ái', img: '/assets/cat_4.png', cat: 'do-lot', href: '/san-pham/quan-ao/do-lot' },
+    { name: 'Áo giữ nhiệt', img: '/assets/cat_5.png', cat: 'giu-nhiet', href: '/san-pham/quan-ao/ao/giu-nhiet' },
+    { name: 'Áo khoác lông cừu', img: '/assets/cat_1.png', cat: 'long-cuu', href: '/san-pham/quan-ao/ao/long-cuu' },
+    { name: 'Sức khỏe & Thư giãn', img: '/assets/prod_home_2.jpg', cat: 'suc-khoe', href: '/san-pham/gia-dung/suc-khoe' },
+    { name: 'Chăm sóc da chuyên sâu', img: '/assets/prod_cosmetic_2.jpg', cat: 'serum-duong-am', href: '/san-pham/my-pham/serum-duong-am' }
   ],
 
   products: [

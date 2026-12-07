@@ -91,7 +91,11 @@ function buildSitemapXml(db, siteUrl) {
   const urls = [
     { loc: `${base}/`, priority: '1.0' },
     { loc: `${base}/san-pham`, priority: '0.9' },
-    { loc: `${base}/blog`, priority: '0.8' }
+    { loc: `${base}/uu-dai-online`, priority: '0.85' },
+    { loc: `${base}/blog`, priority: '0.8' },
+    { loc: `${base}/anh-dep`, priority: '0.75' },
+    { loc: `${base}/tin-tuc`, priority: '0.7' },
+    { loc: `${base}/cua-hang`, priority: '0.7' }
   ];
 
   const taxRows = db.prepare("SELECT scope, path, updated_at FROM taxonomies WHERE is_active = 1 AND scope IN ('product', 'blog')").all();

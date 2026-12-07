@@ -675,7 +675,7 @@ function renderLandingPageHtml(db, lpInput, product = null, opts = {}) {
         ${navLinks.map(l => `<a href="${l.href}">${escapeHtml(l.label)}</a>`).join('')}
       </nav>
       <div class="lp-header-cta">
-        ${conv.showCart ? `<a class="lp-cta-top" href="/cart.html">🛒 Giỏ hàng (<span id="lpCartBadge">0</span>)</a>` : ''}
+        ${conv.showCart ? `<a class="lp-cta-top" href="/gio-hang">🛒 Giỏ hàng (<span id="lpCartBadge">0</span>)</a>` : ''}
         ${conv.showLeadForm ? `<a class="lp-cta-top" href="#lp-lead-form">Đăng ký ngay</a>` : (conv.showPhone ? `<a class="lp-cta-top" href="tel:${escapeHtml(conv.phoneNumber)}">📞 ${escapeHtml(conv.phoneNumber)}</a>` : '')}
       </div>
     </div>
