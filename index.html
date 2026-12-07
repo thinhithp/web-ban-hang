@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ulife.vn | Thời trang, Mỹ phẩm &amp; Đồ gia dụng chính hãng</title>
+  <meta name="description" content="Ulife.vn - Mua sắm Thời trang thu đông, Mỹ phẩm Skincare chính hãng, Đồ gia dụng tối giản chuẩn Nhật cùng ưu đãi độc quyền Online." />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/global.css" />
+  <style>
+    /* Homepage Sections (Product-first showcase) */
+    .tl-hero-wrap { padding: 0 0 28px; }
+    .tl-hero-slider { position: relative; border-radius: 6px; overflow: hidden; }
+    .tl-hero-slides { display: flex; transition: transform 0.45s ease; }
+    .tl-hero-slide { min-width: 100%; display: block; position: relative; }
+    .tl-hero-slide img { width: 100%; height: 500px; object-fit: cover; display: block; }
+    .tl-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(247,240,228,0.95) 0%, rgba(247,240,228,0.68) 42%, transparent 70%);
+      display: flex; flex-direction: column; justify-content: center; padding: 0 64px; color: var(--tl-text-primary);
+    }
+    .tl-hero-badge {
+      display: inline-block; align-self: flex-start; background: var(--tl-red); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.6px; margin-bottom: 12px;
+    }
+    .tl-hero-overlay h1 { font-size: 32px; font-weight: 800; line-height: 1.25; max-width: 480px; margin-bottom: 10px; }
+    .tl-hero-overlay p { font-size: 14.5px; line-height: 1.6; max-width: 450px; margin-bottom: 20px; color: var(--tl-text-secondary); }
+
+    .tl-hero-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 38px; height: 38px; border-radius: 50%; border: none; z-index: 5;
+      background: rgba(255,255,255,0.88); color: #1A1A1A; font-size: 18px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .tl-hero-arrow.prev { left: 14px; }
+    .tl-hero-arrow.next { right: 14px; }
+    .tl-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+    .tl-dot { width: 8px; height: 8px; border-radius: 50%; background: #D4D4D4; border: none; cursor: pointer; }
+    .tl-dot.active { background: var(--tl-red); width: 20px; border-radius: 99px; }
+
+    .tl-section { padding: 28px 0 40px; }
+    .tl-cat-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 24px 20px; margin-top: 28px;
+    }
+    .tl-cat-item {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      text-align: center; transition: transform 0.15s;
+    }
+    .tl-cat-item:hover { transform: translateY(-3px); }
+    .tl-cat-circle {
+      width: 156px; height: 156px; border-radius: 50%; background: var(--tl-bg-cream);
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .tl-cat-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .tl-cat-name { font-size: 13px; font-weight: 600; color: var(--tl-text-primary); line-height: 1.35; max-width: 155px; }
+
+    .tl-tab-line {
+      position: relative; height: 3px; border-bottom: 1px solid var(--tl-border-light);
+      margin: 16px 0 24px;
+    }
+    .tl-tab-line::after {
+      content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+      bottom: 0; width: 100px; height: 3px; background: var(--tl-red);
+    }
+
+    .tl-prod-grid-5 {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px 16px;
+    }
+    .tl-section-cta { text-align: center; margin-top: 28px; }
+
+    .tl-promo-banner {
+      display: block; border-radius: 6px; overflow: hidden; margin: 12px 0 36px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .tl-promo-banner img { width: 100%; height: auto; }
+
+    /* Dual Promo Spotlight (Cosmetics + Home Goods) */
+    .tl-dual-promo {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 8px 0 40px;
+    }
+    .tl-dual-card {
+      background: var(--tl-bg-cream); border: 1px solid var(--tl-border-light); border-radius: 8px;
+      overflow: hidden; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center;
+      transition: box-shadow 0.2s;
+    }
+    .tl-dual-card:hover { box-shadow: var(--tl-shadow-card); }
+    .tl-dual-copy { padding: 28px 30px; }
+    .tl-dual-copy span { font-size: 11px; font-weight: 700; color: var(--tl-red); letter-spacing: 0.7px; }
+    .tl-dual-copy h3 { font-size: 20px; font-weight: 800; margin: 6px 0 8px; color: var(--tl-text-primary); }
+    .tl-dual-copy p { font-size: 13px; color: var(--tl-text-secondary); line-height: 1.55; margin-bottom: 16px; }
+    .tl-dual-media { height: 240px; overflow: hidden; }
+    .tl-dual-media img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Secondary U life Companion Strip */
+    .tl-ulife-secondary {
+      background: #FAF7F2; border: 1px solid var(--tl-border-light); border-radius: 10px;
+      padding: 28px 32px; margin: 16px 0 44px;
+    }
+    .tl-ulife-sec-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+      border-bottom: 1px solid rgba(0,0,0,0.06); padding-bottom: 14px;
+    }
+    .tl-ulife-sec-head h2 { font-size: 18px; font-weight: 800; color: var(--tl-text-primary); }
+    .tl-ulife-sec-head span { font-size: 12.5px; color: var(--tl-text-muted); }
+    .tl-ulife-sec-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .tl-ulife-mini-card {
+      background: #fff; border: 1px solid var(--tl-border-light); border-radius: 8px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.15s;
+    }
+    .tl-ulife-mini-card:hover { transform: translateY(-2px); box-shadow: var(--tl-shadow-card); }
+    .tl-ulife-mini-card img { width: 100%; height: 155px; object-fit: cover; }
+    .tl-ulife-mini-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .tl-ulife-mini-body strong { font-size: 14.5px; color: var(--tl-text-primary); }
+    .tl-ulife-mini-body p { font-size: 12.5px; color: var(--tl-text-secondary); line-height: 1.5; }
+    .tl-ulife-mini-links { display: flex; gap: 12px; margin-top: auto; padding-top: 6px; }
+    .tl-ulife-mini-links a { font-size: 12px; font-weight: 700; color: var(--tl-red); }
+
+    .tl-cert-section { background: var(--tl-bg-cream); padding: 48px 0; }
+    .tl-cert-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 28px;
+    }
+    .tl-cert-card {
+      background: #fff; border: 1px solid var(--tl-border-light); border-radius: 8px;
+      padding: 36px 32px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .tl-cert-card .kicker { font-size: 12px; font-weight: 700; color: var(--tl-red); letter-spacing: 1px; }
+    .tl-cert-card h3 { font-size: 20px; font-weight: 700; margin: 12px 0 8px; }
+    .tl-cert-card p { font-size: 13px; color: var(--tl-text-secondary); }
+    .tl-cert-info h3 { font-size: 16px; font-weight: 700; line-height: 1.5; margin-bottom: 12px; }
+    .tl-cert-info p { font-size: 13.5px; color: var(--tl-text-secondary); line-height: 1.7; margin-bottom: 20px; }
+
+    .tl-brands-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 40px 0 24px;
+    }
+    .tl-brand-tile {
+      height: 76px; border: 1px solid var(--tl-border-light); border-radius: 4px;
+      background: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 700; letter-spacing: 1.5px; color: var(--tl-text-secondary);
+    }
+
+    .tl-value-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 16px 0 48px;
+    }
+    .tl-value-card {
+      background: #fff; border-radius: 8px; padding: 28px 20px; text-align: center;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06); border: 1px solid #f2f2f2;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .tl-value-icon {
+      width: 52px; height: 52px; border-radius: 50%; background: var(--tl-red);
+      color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .tl-value-card h4 { font-size: 13.5px; font-weight: 700; text-transform: uppercase; }
+    .tl-value-card p { font-size: 12.5px; color: var(--tl-text-secondary); line-height: 1.55; }
+
+    .tl-about-banner {
+      background: var(--tl-red-dark); color: #fff; padding: 52px 0; text-align: center;
+    }
+    .tl-about-inner { max-width: 1020px; margin: 0 auto; position: relative; padding: 0 40px; }
+    .tl-about-inner h3 { font-size: 20px; font-weight: 700; margin-bottom: 16px; }
+    .tl-about-inner p { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.92); }
+  </style>
+</head>
+<body>
+  <div id="tl-header-root"></div>
+
+  <main>
+    <!-- Hero Slider (Product-focused) -->
+    <section class="tl-container tl-hero-wrap">
+      <div class="tl-hero-slider">
+        <div class="tl-hero-slides" id="hero-slides">
+          <div class="tl-hero-slide">
+            <img src="assets/hero_ulife_1.jpg" alt="Ulife - Thời trang, Mỹ phẩm & Đồ gia dụng chính hãng" />
+            <div class="tl-hero-overlay">
+              <span class="tl-hero-badge">ULIFE SHOPPING FESTIVAL 2026</span>
+              <h1>THỜI TRANG • MỸ PHẨM • ĐỒ GIA DỤNG</h1>
+              <p>Trải nghiệm mua sắm thông minh với áo khoác lông vũ siêu nhẹ, mỹ phẩm skincare chuẩn Nhật và đồ gia dụng tối giản ưu đãi đến 40%.</p>
+              <div>
+                <a class="tl-btn-primary" href="category.html">Mua sắm sản phẩm ngay ›</a>
+              </div>
+            </div>
+          </div>
+          <a class="tl-hero-slide" href="category.html?cat=ao-phao">
+            <img src="assets/banner_0.jpg" alt="Áo khoác lông vũ siêu nhẹ Ulife" />
+          </a>
+          <a class="tl-hero-slide" href="category.html?cat=giu-nhiet">
+            <img src="assets/banner_1.jpg" alt="Áo giữ nhiệt WarmMax Ulife" />
+          </a>
+        </div>
+        <button class="tl-hero-arrow prev" type="button" onclick="moveHero(-1)">‹</button>
+        <button class="tl-hero-arrow next" type="button" onclick="moveHero(1)">›</button>
+      </div>
+      <div class="tl-dots">
+        <button class="tl-dot active" type="button" onclick="setHero(0)"></button>
+        <button class="tl-dot" type="button" onclick="setHero(1)"></button>
+        <button class="tl-dot" type="button" onclick="setHero(2)"></button>
+      </div>
+    </section>
+
+    <!-- Hôm nay mua gì? (Pure retail product categories) -->
+    <section class="tl-container tl-section">
+      <h2 class="tl-section-heading">HÔM NAY MUA GÌ TẠI ULIFE?</h2>
+      <div class="tl-cat-grid" id="home-categories"></div>
+    </section>
+
+    <!-- Được yêu thích nhất (Pure retail products) -->
+    <section class="tl-container tl-section">
+      <h2 class="tl-section-heading">SẢN PHẨM ĐƯỢC YÊU THÍCH NHẤT</h2>
+      <div class="tl-tab-line"></div>
+      <div class="tl-prod-grid-5" id="home-fav-grid"></div>
+      <div class="tl-section-cta">
+        <a class="tl-btn-primary" href="category.html">Xem tất cả sản phẩm</a>
+      </div>
+    </section>
+
+    <!-- Promo Dual Spotlight: Mỹ phẩm & Đồ gia dụng -->
+    <section class="tl-container">
+      <div class="tl-dual-promo">
+        <a class="tl-dual-card" href="category.html?cat=my-pham">
+          <div class="tl-dual-copy">
+            <span>MỸ PHẨM &amp; SKINCARE</span>
+            <h3>CHỐNG NẮNG &amp; DƯỠNG SÁNG DA</h3>
+            <p>Serum Vitamin C, Tinh chất Hyaluronic &amp; Kem chống nắng SPF50+ mỏng nhẹ dịu êm.</p>
+            <span class="tl-btn-primary" style="padding:8px 18px;font-size:12.5px;">Xem Mỹ phẩm ›</span>
+          </div>
+          <div class="tl-dual-media">
+            <img src="assets/prod_cosmetic_1.jpg" alt="Mỹ phẩm Skincare Ulife" />
+          </div>
+        </a>
+        <a class="tl-dual-card" href="category.html?cat=gia-dung">
+          <div class="tl-dual-copy">
+            <span>ĐỒ GIA DỤNG &amp; SỐNG XANH</span>
+            <h3>TIỆN ÍCH TỐI GIẢN CHUẨN NHẬT</h3>
+            <p>Bình giữ nhiệt Inox 304, Hộp cơm Bento 2 tầng &amp; Chăn lông cừu 2 mặt siêu mịn.</p>
+            <span class="tl-btn-primary" style="padding:8px 18px;font-size:12.5px;">Xem Gia dụng ›</span>
+          </div>
+          <div class="tl-dual-media">
+            <img src="assets/prod_home_1.jpg" alt="Đồ gia dụng Ulife" />
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Sản phẩm độc quyền Website -->
+    <section class="tl-container tl-section">
+      <h2 class="tl-section-heading">SẢN PHẨM ƯU ĐÃI ĐỘC QUYỀN ONLINE</h2>
+      <div class="tl-tab-line"></div>
+      <div class="tl-prod-grid-5" id="home-online-grid"></div>
+      <div class="tl-section-cta">
+        <a class="tl-btn-primary" href="category.html?online=1">Xem toàn bộ ưu đãi Online</a>
+      </div>
+    </section>
+
+    <!-- Promo Banner Giữ nhiệt -->
+    <section class="tl-container">
+      <a class="tl-promo-banner" href="category.html?cat=giu-nhiet">
+        <img src="assets/banner_1.jpg" alt="Áo giữ nhiệt WarmMax Ulife" />
+      </a>
+    </section>
+
+    <!-- Secondary Discovery Section: U life (Du lịch, Blog, Ảnh đẹp) tách riêng khỏi sản phẩm -->
+    <section class="tl-container">
+      <div class="tl-ulife-secondary">
+        <div class="tl-ulife-sec-head">
+          <h2>GÓC TRẢI NGHIỆM U LIFE — DU LỊCH, BLOG &amp; ẢNH ĐẸP</h2>
+          <span>Gợi ý lịch trình, trang phục &amp; mỹ phẩm đồng hành cùng mỗi chuyến đi</span>
+        </div>
+        <div class="tl-ulife-sec-grid">
+          <div class="tl-ulife-mini-card">
+            <img src="assets/tour_japan.jpg" alt="Tour du lịch Ulife" />
+            <div class="tl-ulife-mini-body">
+              <strong>Tour du lịch U life</strong>
+              <p>Hành trình nghỉ dưỡng chọn lọc trong nước &amp; quốc tế với mức giá minh bạch.</p>
+              <div class="tl-ulife-mini-links">
+                <a href="category.html?cat=tour-trong-nuoc">Tour trong nước ›</a>
+                <a href="category.html?cat=tour-nuoc-ngoai">Tour nước ngoài ›</a>
+              </div>
+            </div>
+          </div>
+          <div class="tl-ulife-mini-card">
+            <img src="assets/blog_dalat.jpg" alt="Blog du lịch Ulife" />
+            <div class="tl-ulife-mini-body">
+              <strong>Blog du lịch (Cẩm nang &amp; Phối đồ)</strong>
+              <p>Gợi ý cẩm nang điểm đến, kinh nghiệm du lịch và phối trang phục Ulife theo mùa.</p>
+              <div class="tl-ulife-mini-links">
+                <a href="blog.html?topic=cam-nang">Cẩm nang &amp; Kinh nghiệm ›</a>
+                <a href="blog.html?topic=phoi-do">Phối đồ du lịch ›</a>
+              </div>
+            </div>
+          </div>
+          <div class="tl-ulife-mini-card">
+            <img src="assets/blog_kyoto.jpg" alt="Ảnh đẹp Ulife" />
+            <div class="tl-ulife-mini-body">
+              <strong>Thư viện Ảnh đẹp U life</strong>
+              <p>Bộ sưu tập hình ảnh du lịch, lookbook &amp; góc sống đẹp gắn thẻ sản phẩm Ulife.</p>
+              <div class="tl-ulife-mini-links">
+                <a href="gallery.html">Khám phá Ảnh đẹp ngay ›</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chứng nhận chính hãng -->
+    <section class="tl-cert-section">
+      <div class="tl-container">
+        <h2 class="tl-section-heading" style="color: var(--tl-text-primary);">CHỨNG NHẬN CHÍNH HÃNG</h2>
+        <div class="tl-cert-grid">
+          <div class="tl-cert-card">
+            <div class="kicker">ULIFE AUTHENTIC • QUALITY ASSURED</div>
+            <h3>CHỨNG NHẬN PHÂN PHỐI CHÍNH HÃNG<br />NHẬT BẢN &amp; HÀN QUỐC</h3>
+            <p>Shiseido • Rohto • Kose • Inomata • Gunze • Anessa</p>
+          </div>
+          <div class="tl-cert-info">
+            <h3>CAM KẾT CHẤT LƯỢNG TỪ THỜI TRANG, MỸ PHẨM ĐẾN ĐỒ GIA DỤNG...</h3>
+            <p>Ulife cam kết cung cấp 100% sản phẩm chính hãng chuẩn Nhật Bản – Hàn Quốc, đồ gia dụng đạt chuẩn an toàn thực phẩm cùng chính sách kiểm hàng trước thanh toán và đổi trả linh hoạt trong 15 ngày.</p>
+            <a class="tl-btn-primary" href="news.html">Tìm hiểu thêm về Ulife</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Đối tác thương hiệu -->
+    <section class="tl-container">
+      <div class="tl-brands-grid" id="home-brands"></div>
+    </section>
+
+    <!-- 4 Value Props -->
+    <section class="tl-container">
+      <div class="tl-value-grid">
+        <div class="tl-value-card">
+          <div class="tl-value-icon">👍</div>
+          <h4>SẢN PHẨM CHÍNH HÃNG</h4>
+          <p>Thời trang, mỹ phẩm &amp; đồ gia dụng chuẩn chất lượng với mức giá minh bạch</p>
+        </div>
+        <div class="tl-value-card">
+          <div class="tl-value-icon">🚚</div>
+          <h4>VẬN CHUYỂN NHANH CHÓNG</h4>
+          <p>Miễn phí giao hàng toàn quốc đơn từ 490.000đ, kiểm tra trước thanh toán</p>
+        </div>
+        <div class="tl-value-card">
+          <div class="tl-value-icon">🔄</div>
+          <h4>ĐỔI TRẢ LINH HOẠT</h4>
+          <p>Hỗ trợ đổi size, đổi mẫu trong vòng 15 ngày nhanh chóng</p>
+        </div>
+        <div class="tl-value-card">
+          <div class="tl-value-icon">🎧</div>
+          <h4>HỖ TRỢ 24/7</h4>
+          <p>Đội ngũ tư vấn đa kênh hỗ trợ nhanh từ chọn size đến chăm sóc da</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Red Quote Banner -->
+    <section class="tl-about-banner">
+      <div class="tl-about-inner">
+        <h3>“ Ulife — Hệ sinh thái Thời trang, Mỹ phẩm &amp; Đồ gia dụng thông minh cho cuộc sống hiện đại. ”</h3>
+        <p>Ulife tuyển chọn những sản phẩm chất lượng cao từ các thương hiệu Nhật Bản – Hàn Quốc (Shiseido, Rohto, Kose, Anessa, Inomata, Ebisu, Gunze...) kết hợp chuyên trang U life (Blog du lịch, Ảnh đẹp &amp; Tour trải nghiệm) giúp khách hàng dễ dàng tìm kiếm sản phẩm phù hợp nhất cho cuộc sống hàng ngày và mọi chuyến đi.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="tl-footer-root"></div>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/layout.js"></script>
+  <script>
+    let heroIdx = 0;
+    const HERO_COUNT = 3;
+    function setHero(i) {
+      heroIdx = (i + HERO_COUNT) % HERO_COUNT;
+      document.getElementById('hero-slides').style.transform = `translateX(-${heroIdx * 100}%)`;
+      document.querySelectorAll('.tl-dot').forEach((d, idx) => d.classList.toggle('active', idx === heroIdx));
+    }
+    function moveHero(delta) { setHero(heroIdx + delta); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const catRoot = document.getElementById('home-categories');
+      window.TL_DATA.categories.forEach(c => {
+        const a = document.createElement('a');
+        a.className = 'tl-cat-item';
+        a.href = `category.html?cat=${c.cat}`;
+        a.innerHTML = `<div class="tl-cat-circle"><img src="${c.img}" alt="${c.name}" /></div><div class="tl-cat-name">${c.name}</div>`;
+        catRoot.appendChild(a);
+      });
+
+      const retailProducts = window.TL_DATA.products.filter(p => p.group !== 'tour-du-lich');
+
+      const favRoot = document.getElementById('home-fav-grid');
+      retailProducts.slice(0, 10).forEach(p => favRoot.appendChild(window.renderProductCard(p)));
+
+      const onlRoot = document.getElementById('home-online-grid');
+      retailProducts.filter(p => p.onlineExclusive).slice(0, 5).forEach(p => onlRoot.appendChild(window.renderProductCard(p)));
+
+      const brandRoot = document.getElementById('home-brands');
+      window.TL_DATA.brands.forEach(b => {
+        const div = document.createElement('div');
+        div.className = 'tl-brand-tile';
+        div.textContent = b;
+        brandRoot.appendChild(div);
+      });
+    });
+  </script>
+</body>
+</html>

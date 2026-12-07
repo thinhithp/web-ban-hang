@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống cửa hàng &amp; Travel Lounge | Ulife.vn</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/global.css" />
+  <style>
+    .stores-hero {
+      border-radius: 8px; overflow: hidden; margin-bottom: 28px;
+      background: var(--tl-bg-cream); border: 1px solid var(--tl-border-light);
+      display: grid; grid-template-columns: 1.15fr 1fr; align-items: center;
+    }
+    .stores-hero-copy { padding: 36px 40px; }
+    .stores-hero-copy h1 { font-size: 24px; font-weight: 700; color: var(--tl-red); margin-bottom: 10px; }
+    .stores-hero-copy p { font-size: 14px; color: var(--tl-text-secondary); line-height: 1.65; }
+    .stores-hero-media { height: 260px; overflow: hidden; }
+    .stores-hero-media img { width: 100%; height: 100%; object-fit: cover; }
+    .stores-filter {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 24px;
+      background: var(--tl-bg-cream); padding: 16px 20px; border-radius: 6px;
+    }
+    .stores-filter select {
+      height: 36px; padding: 0 12px; border: 1px solid var(--tl-border-muted); border-radius: 4px; background: #fff;
+    }
+    .stores-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 56px;
+    }
+    .store-card {
+      border: 1px solid var(--tl-border-light); border-radius: 6px; padding: 20px; background: #fff;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .store-card h3 { font-size: 15px; font-weight: 700; color: var(--tl-red); }
+    .store-card p { font-size: 13px; color: var(--tl-text-secondary); line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <div id="tl-header-root"></div>
+  <main class="tl-container">
+    <nav class="tl-breadcrumb">
+      <a href="index.html">Trang chủ</a><span class="sep">|</span>
+      <span class="current">Hệ thống cửa hàng &amp; Travel Lounge Ulife</span>
+    </nav>
+    <div class="stores-hero">
+      <div class="stores-hero-copy">
+        <h1>HỆ THỐNG CỬA HÀNG ULIFE</h1>
+        <p>Hệ thống flagship Ulife tại Hà Nội, TP. Hồ Chí Minh, Đà Nẵng — Trải nghiệm trực tiếp thời trang, mỹ phẩm chính hãng, đồ gia dụng tối giản &amp; quầy tư vấn Tour du lịch trọn gói.</p>
+      </div>
+      <div class="stores-hero-media">
+        <img src="assets/ulife_store.jpg" alt="Hệ thống cửa hàng Ulife" />
+      </div>
+    </div>
+    <div class="stores-filter">
+      <strong>Chọn Tỉnh / Thành phố:</strong>
+      <select id="store-city">
+        <option value="">Tất cả khu vực</option>
+        <option value="Hà Nội">Hà Nội</option>
+        <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+        <option value="Đà Nẵng">Đà Nẵng</option>
+      </select>
+    </div>
+    <div class="stores-grid" id="stores-grid"></div>
+  </main>
+  <div id="tl-footer-root"></div>
+  <script src="scripts/data.js"></script>
+  <script src="scripts/layout.js"></script>
+  <script>
+    function renderStores() {
+      const city = document.getElementById('store-city').value;
+      const list = window.TL_DATA.stores.filter(s => !city || s.city === city);
+      document.getElementById('stores-grid').innerHTML = list.map(s => `
+        <div class="store-card">
+          <h3>${s.name}</h3>
+          <p>📍 ${s.address}</p>
+          <p>🕒 Giờ mở cửa: ${s.hours}</p>
+          <p>📞 Hotline: <strong>${s.phone}</strong></p>
+          <span style="font-size:12px;color:#128A00;font-weight:600;margin-top:4px;">● Đang mở cửa • ${s.city}</span>
+        </div>
+      `).join('');
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('store-city').addEventListener('change', renderStores);
+      renderStores();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ulife CMS — Quản trị Nội dung, Tag Đa Cấp, Landing Page &amp; CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/styles/admin.css" />
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-dot">U</span>
+        <div>
+          <h1>Ulife.vn CMS</h1>
+          <p>Quản trị Sản phẩm • Blog • Tag Đa Cấp • Landing Page SEO/GEO • CRM</p>
+        </div>
+      </div>
+      <form id="loginForm" class="form-stack">
+        <div class="field">
+          <label>Tên đăng nhập hoặc Email</label>
+          <input type="text" id="loginUsername" value="" placeholder="Nhập username hoặc email" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label>Mật khẩu</label>
+          <input type="password" id="loginPassword" value="" placeholder="Nhập mật khẩu" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="loginBtn">Đăng nhập hệ thống</button>
+        <div id="loginError" class="error-box" style="display:none"></div>
+      </form>
+      <div id="demoAccountsBox" class="demo-accounts" style="display:none">
+        <div class="demo-title">Tài khoản thử nghiệm phân quyền (RBAC — chỉ hiển thị ở môi trường dev):</div>
+        <div class="demo-grid">
+          <button type="button" class="demo-chip" onclick="fillDemo('admin','Admin@123')"><strong>admin</strong><span>Super Admin</span></button>
+          <button type="button" class="demo-chip" onclick="fillDemo('editor','Editor@123')"><strong>editor</strong><span>Biên tập viên</span></button>
+          <button type="button" class="demo-chip" onclick="fillDemo('author','Author@123')"><strong>author</strong><span>Đăng bài</span></button>
+          <button type="button" class="demo-chip" onclick="fillDemo('sales','Sales@123')"><strong>sales</strong><span>Tư vấn &amp; CSKH</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CMS APP SHELL -->
+  <div id="appShell" class="app-shell" style="display:none">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-dot sm">U</span>
+        <div>
+          <div class="sb-name">Ulife CMS</div>
+          <div class="sb-sub">SSR • SEO • GEO</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-btn active" data-view="dashboard" data-perm="dashboard:read">📊 Tổng quan</button>
+        <div class="nav-group-label">Nội dung &amp; Phân cấp</div>
+        <button class="nav-btn" data-view="taxonomy" data-perm="taxonomy:read">🌳 Cây Danh mục &amp; Tag</button>
+        <button class="nav-btn" data-view="products" data-perm="products:read">🛍️ Sản phẩm &amp; Thông số</button>
+        <button class="nav-btn" data-view="posts" data-perm="posts:read">📝 Blog &amp; Tin tức</button>
+        <button class="nav-btn" data-view="media" data-perm="media:read">🖼️ Ảnh &amp; Lookbook</button>
+        <div class="nav-group-label">Tăng trưởng &amp; Chuyển đổi</div>
+        <button class="nav-btn" data-view="landing" data-perm="landing:read">🚀 Landing Page Builder</button>
+        <button class="nav-btn" data-view="leads" data-perm="leads:read">📥 Đơn hàng &amp; Lead tư vấn</button>
+        <div class="nav-group-label">Hệ thống</div>
+        <button class="nav-btn" data-view="users" data-perm="users:write">👥 Nhân viên &amp; Phân quyền</button>
+        <button class="nav-btn" data-view="settings" data-perm="settings:read">⚙️ Cài đặt &amp; SEO/GEO</button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="/" target="_blank" class="sb-ext-link">🌐 Mở Website chính ↗</a>
+        <a href="/sitemap.xml" target="_blank" class="sb-ext-link">🗺️ Sitemap.xml ↗</a>
+        <a href="/llms.txt" target="_blank" class="sb-ext-link">🤖 LLMs.txt (GEO) ↗</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="pageTitle">Tổng quan hệ thống</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="user-pill">
+            <span id="currentUserName">—</span>
+            <span id="currentUserRole" class="role-badge">—</span>
+          </div>
+          <button class="btn btn-sm btn-ghost" id="logoutBtn">Đăng xuất</button>
+        </div>
+      </header>
+
+      <main id="viewContainer" class="view-container"></main>
+    </div>
+  </div>
+
+  <!-- REUSABLE MODAL ROOT -->
+  <div id="modalRoot" class="modal-backdrop" style="display:none"></div>
+  <div id="toastRoot" class="toast"></div>
+
+  <script src="/admin/js/api.js"></script>
+  <script src="/admin/js/dashboard.js"></script>
+  <script src="/admin/js/taxonomy-ui.js"></script>
+  <script src="/admin/js/products-ui.js"></script>
+  <script src="/admin/js/posts-ui.js"></script>
+  <script src="/admin/js/media-ui.js"></script>
+  <script src="/admin/js/landing-builder-ui.js"></script>
+  <script src="/admin/js/leads-ui.js"></script>
+  <script src="/admin/js/users-ui.js"></script>
+  <script>
+    function fillDemo(u, p) {
+      document.getElementById('loginUsername').value = u;
+      document.getElementById('loginPassword').value = p;
+    }
+
+    const VIEW_MAP = {
+      dashboard: { title: 'Tổng quan hệ thống', render: () => window.AdminDashboard.render() },
+      taxonomy: { title: 'Cây Danh mục & Tag phân cấp (N-cấp)', render: () => window.AdminTaxonomy.render() },
+      products: { title: 'Quản lý Sản phẩm, Tour & Khóa học', render: () => window.AdminProducts.render() },
+      posts: { title: 'Quản lý Bài viết Blog & Tin tức (SEO/GEO)', render: () => window.AdminPosts.render() },
+      media: { title: 'Thư viện Ảnh (Media) & Lookbook', render: () => window.AdminMedia.render() },
+      landing: { title: 'Trình tạo Landing Page (Ads • SEO • GEO)', render: () => window.AdminLanding.render() },
+      leads: { title: 'Quản lý Đơn hàng & Lead Tư vấn (CRM)', render: () => window.AdminLeads.render() },
+      users: { title: 'Quản lý Nhân viên, Phân quyền RBAC & Nhật ký', render: () => window.AdminUsers.render() },
+      settings: { title: 'Cài đặt Website & Tối ưu SEO / GEO', render: () => window.AdminUsers.renderSettings() }
+    };
+
+    window.navigateAdmin = function(viewKey, opts) {
+      const entry = VIEW_MAP[viewKey] || VIEW_MAP.dashboard;
+      document.querySelectorAll('#sidebarNav .nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === viewKey);
+      });
+      document.getElementById('pageTitle').textContent = entry.title;
+      entry.render(opts);
+    };
+
+    const SHORT_ROLES = { super_admin: 'Super Admin', editor: 'Editor', author: 'Đăng bài', sales: 'CSKH / Sales' };
+    function applyUserShell(user) {
+      window.CMS_USER = user;
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('appShell').style.display = 'flex';
+      document.getElementById('currentUserName').textContent = user.full_name;
+      document.getElementById('currentUserRole').textContent = SHORT_ROLES[user.role] || user.role;
+
+      document.querySelectorAll('#sidebarNav .nav-btn').forEach(btn => {
+        const perm = btn.dataset.perm;
+        btn.style.display = (!perm || window.CMS.can(perm)) ? '' : 'none';
+      });
+      window.navigateAdmin('dashboard');
+    }
+
+    document.getElementById('sidebarNav').addEventListener('click', (e) => {
+      const btn = e.target.closest('.nav-btn');
+      if (!btn) return;
+      window.navigateAdmin(btn.dataset.view);
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('loginError');
+      errBox.style.display = 'none';
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      try {
+        const data = await window.CMS.api('/api/auth/login', {
+          method: 'POST',
+          body: {
+            username: document.getElementById('loginUsername').value.trim(),
+            password: document.getElementById('loginPassword').value
+          }
+        });
+        applyUserShell(data.user);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await window.CMS.api('/api/auth/logout', { method: 'POST' }).catch(() => {});
+      window.CMS_USER = null;
+      document.getElementById('appShell').style.display = 'none';
+      document.getElementById('loginView').style.display = 'flex';
+    });
+
+    // Auto restore session & check whether dev demo accounts are allowed
+    (async function boot() {
+      try {
+        const cfg = await window.CMS.api('/api/auth/config').catch(() => ({ showDemoAccounts: false }));
+        const demoBox = document.getElementById('demoAccountsBox');
+        if (demoBox && cfg && cfg.showDemoAccounts) {
+          demoBox.style.display = 'block';
+        }
+        const res = await window.CMS.api('/api/auth/me');
+        if (res && res.user) applyUserShell(res.user);
+      } catch {
+        document.getElementById('loginView').style.display = 'flex';
+      }
+    })();
+  </script>
+</body>
+</html>

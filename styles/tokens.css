@@ -1,0 +1,41 @@
+:root {
+  /* Brand Colors */
+  --tl-red: #C92127;
+  --tl-red-hover: #B0181E;
+  --tl-red-dark: #A80F14;
+  --tl-orange-badge: #FE4500;
+  --tl-green-stock: #128A00;
+  --tl-gold-star: #F5A623;
+
+  /* Surfaces */
+  --tl-bg-page: #FFFFFF;
+  --tl-bg-cream: #F7F0E4;
+  --tl-bg-cream-soft: #FDF5EB;
+  --tl-bg-surface: #F7F7F7;
+  --tl-bg-muted: #F0F0F0;
+  --tl-bg-button-dark: #222222;
+  --tl-bg-footer-dark: #0A0A0A;
+
+  /* Text */
+  --tl-text-primary: #1A1A1A;
+  --tl-text-secondary: #545454;
+  --tl-text-muted: #8C8C8C;
+  --tl-text-inverse: #FFFFFF;
+
+  /* Borders */
+  --tl-border-light: #E5E5E5;
+  --tl-border-muted: #CCCCCC;
+
+  /* Typography */
+  --tl-font-sans: 'Be Vietnam Pro', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --tl-container-width: 1205px;
+  --tl-radius-sm: 4px;
+  --tl-radius-md: 8px;
+  --tl-radius-pill: 999px;
+
+  /* Elevation */
+  --tl-shadow-header: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --tl-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.06);
+}

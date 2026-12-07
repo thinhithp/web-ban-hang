@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi tiết sản phẩm &amp; Tour | Ulife.vn</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/global.css" />
+  <style>
+    .pdp-top {
+      display: grid;
+      grid-template-columns: 634px 542px;
+      gap: 29px;
+      padding-bottom: 40px;
+      align-items: start;
+    }
+
+    /* Gallery */
+    .pdp-gallery {
+      display: flex;
+      gap: 18px;
+    }
+    .pdp-thumbs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 70px;
+      flex-shrink: 0;
+    }
+    .pdp-thumb {
+      width: 69px;
+      height: 92px;
+      border: 1px solid var(--tl-border-light);
+      border-radius: 3px;
+      overflow: hidden;
+      cursor: pointer;
+      padding: 0;
+      background: var(--tl-bg-surface);
+    }
+    .pdp-thumb.active {
+      border: 1.5px solid var(--tl-red);
+    }
+    .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .pdp-stage {
+      position: relative;
+      width: 543px;
+      height: 724px;
+      background: var(--tl-bg-surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .pdp-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pdp-stage-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 44px;
+      border: none;
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .pdp-stage-arrow.prev { left: 0; border-radius: 0 4px 4px 0; }
+    .pdp-stage-arrow.next { right: 0; border-radius: 4px 0 0 4px; }
+
+    /* Buy Box */
+    .pdp-title { font-size: 21px; font-weight: 700; line-height: 1.35; margin-bottom: 6px; }
+    .pdp-sku { font-size: 12.5px; color: var(--tl-text-muted); margin-bottom: 8px; }
+    .pdp-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--tl-text-secondary);
+      margin-bottom: 12px;
+    }
+    .pdp-stars { color: var(--tl-gold-star); letter-spacing: 2px; font-size: 15px; }
+    .pdp-tagline { font-size: 13px; font-style: italic; color: var(--tl-red); margin-bottom: 14px; }
+    .pdp-old-line { font-size: 13px; color: var(--tl-text-secondary); margin-bottom: 4px; }
+    .pdp-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .pdp-price-left { display: flex; align-items: baseline; gap: 12px; }
+    .pdp-sale-price { font-size: 26px; font-weight: 700; color: var(--tl-red); }
+    .pdp-compare-price { font-size: 15px; color: var(--tl-text-muted); text-decoration: line-through; }
+    .pdp-stock { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #1A1A1A; }
+    .pdp-stock-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--tl-green-stock); color: #fff; font-size: 9px; display: inline-flex; align-items: center; justify-content: center; }
+    .pdp-discount-note { font-size: 13px; color: var(--tl-red); margin-bottom: 14px; }
+
+    .pdp-dashed { border: none; border-top: 1px dashed var(--tl-border-muted); margin: 14px 0; }
+    .pdp-promo-title { font-size: 13px; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+    .pdp-promo-line { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--tl-text-primary); line-height: 1.5; }
+    .pdp-cream-tag {
+      display: inline-block; background: var(--tl-bg-cream); color: var(--tl-red);
+      font-size: 12.5px; font-weight: 600; padding: 6px 16px; border-radius: 4px; margin-top: 10px;
+    }
+
+    .pdp-label-row { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+    .pdp-label-row span { font-weight: 400; color: var(--tl-text-secondary); margin-left: 6px; }
+    .pdp-color-list { display: flex; gap: 10px; margin-bottom: 18px; }
+    .pdp-color-btn {
+      width: 38px; height: 38px; border-radius: 50%; padding: 2px;
+      border: 1px solid var(--tl-border-muted); background: #fff; cursor: pointer;
+    }
+    .pdp-color-btn.active { border: 2px solid var(--tl-red); }
+    .pdp-color-btn img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+    .pdp-size-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pdp-size-pill {
+      height: 30px; padding: 0 16px; border-radius: 999px;
+      border: 1px solid var(--tl-border-muted); background: #fff;
+      font-size: 12.5px; font-weight: 500; cursor: pointer;
+    }
+    .pdp-size-pill.active {
+      background: #111111; color: #fff; border-color: #111111; font-weight: 600;
+    }
+
+    .pdp-qty-row {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+    }
+    .pdp-stepper {
+      display: inline-flex; align-items: center; border: 1px solid var(--tl-border-light); border-radius: 4px; height: 32px;
+    }
+    .pdp-stepper button {
+      width: 34px; height: 100%; border: none; background: #fff; cursor: pointer; font-size: 15px;
+    }
+    .pdp-stepper span {
+      width: 44px; text-align: center; font-size: 13px; font-weight: 600;
+      border-left: 1px solid var(--tl-border-light); border-right: 1px solid var(--tl-border-light); line-height: 30px;
+    }
+
+    .pdp-size-guide-btn {
+      display: inline-flex; align-items: center; gap: 6px; background: none; border: none;
+      font-size: 13px; color: var(--tl-text-primary); cursor: pointer; margin-bottom: 12px;
+    }
+    .pdp-size-guide-btn:hover { color: var(--tl-red); text-decoration: underline; }
+
+    .pdp-zalo-link {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 13px;
+      font-weight: 600; color: #1A1A1A; margin-bottom: 16px;
+    }
+    .pdp-zalo-pill {
+      background: #0068FF; color: #fff; font-size: 10px; font-weight: 700;
+      width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    .pdp-cta-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;
+    }
+    .pdp-cta-btn { height: 50px; padding: 0 16px; }
+    .pdp-channel-full {
+      width: 100%; height: 48px; border-radius: 4px; border: none;
+      background: var(--tl-bg-cream); color: var(--tl-red); font-size: 14px; font-weight: 600;
+      cursor: pointer; margin-bottom: 18px;
+    }
+    .pdp-omni-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;
+    }
+    .pdp-omni-btn {
+      height: 64px; border-radius: 4px; background: #fff; padding: 8px 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; text-align: center;
+    }
+    .pdp-omni-btn.express { border: 1px solid var(--tl-red); }
+    .pdp-omni-btn.express strong { color: var(--tl-red); font-size: 13px; }
+    .pdp-omni-btn.express span { font-size: 11px; color: var(--tl-text-secondary); }
+    .pdp-omni-btn.stores { border: 1px solid #888; font-size: 13.5px; font-weight: 600; flex-direction: row; gap: 8px; }
+
+    .pdp-policies {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      padding-top: 18px; border-top: 1px solid #EEE; text-align: center;
+    }
+    .pdp-policy-item { font-size: 11.5px; color: var(--tl-text-secondary); line-height: 1.45; }
+    .pdp-policy-icon { font-size: 22px; margin-bottom: 6px; display: block; }
+
+    /* Middle Accordions */
+    .pdp-details-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0; border-top: 1px solid var(--tl-border-light); border-bottom: 1px solid var(--tl-border-light);
+    }
+    .pdp-details-head h2 { font-size: 16px; font-weight: 700; text-transform: uppercase; }
+    .pdp-accordion { border-bottom: 1px solid var(--tl-border-light); }
+    .pdp-acc-btn {
+      width: 100%; background: none; border: none; padding: 16px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 14px; font-weight: 700; cursor: pointer; text-align: left;
+    }
+    .pdp-acc-body { padding-bottom: 20px; font-size: 13.5px; color: var(--tl-text-secondary); line-height: 1.75; }
+    .pdp-accordion.collapsed .pdp-acc-body { display: none; }
+
+    .pdp-size-table {
+      width: 100%; border-collapse: collapse; margin-top: 12px; text-align: center; font-size: 13px;
+    }
+    .pdp-size-table th, .pdp-size-table td {
+      border: 1px solid #333; padding: 10px 12px;
+    }
+    .pdp-size-table th { background: #F5F5F5; font-weight: 700; }
+
+    /* Reviews */
+    .pdp-reviews { padding: 36px 0 48px; }
+    .pdp-review-summary {
+      display: grid; grid-template-columns: 360px 1fr; gap: 24px;
+      background: #FAFAFA; border: 1px solid var(--tl-border-light); border-radius: 6px; padding: 24px; margin: 20px 0;
+    }
+    .pdp-score-big { font-size: 38px; font-weight: 800; color: var(--tl-red); line-height: 1; }
+    .pdp-bar-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-top: 6px; }
+    .pdp-bar-track { flex: 1; height: 7px; background: #E5E5E5; border-radius: 99px; overflow: hidden; }
+    .pdp-bar-fill { height: 100%; background: var(--tl-gold-star); }
+    .pdp-rev-filters { display: flex; gap: 10px; margin-bottom: 20px; }
+    .pdp-rev-chip {
+      padding: 6px 16px; border: 1px solid var(--tl-border-muted); border-radius: 4px;
+      background: #fff; font-size: 12.5px; cursor: pointer;
+    }
+    .pdp-rev-chip.active { border-color: var(--tl-red); color: var(--tl-red); font-weight: 600; }
+    .pdp-rev-item {
+      display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--tl-border-light);
+    }
+    .pdp-rev-avatar {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--tl-bg-cream);
+      color: var(--tl-red); font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* Modals */
+    .tl-modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      z-index: 400; align-items: center; justify-content: center; padding: 20px;
+    }
+    .tl-modal-backdrop.open { display: flex; }
+    .tl-modal {
+      background: #fff; border-radius: 8px; max-width: 720px; width: 100%;
+      max-height: 85vh; overflow-y: auto; padding: 24px 28px; position: relative;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+    }
+    .tl-modal-close {
+      position: absolute; right: 16px; top: 14px; border: none; background: none; font-size: 22px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="tl-header-root"></div>
+
+  <main class="tl-container">
+    <nav class="tl-breadcrumb" aria-label="breadcrumb">
+      <a href="index.html">Trang chủ</a>
+      <span class="sep">|</span>
+      <a href="category.html" id="pdp-cat-link">Danh mục Ulife</a>
+      <span class="sep">|</span>
+      <span class="current" id="pdp-bread-name">Áo khoác chần bông nữ cổ cao siêu nhẹ</span>
+    </nav>
+
+    <section class="pdp-top">
+      <!-- Gallery -->
+      <div class="pdp-gallery">
+        <div class="pdp-thumbs" id="pdp-thumbs"></div>
+        <div class="pdp-stage">
+          <img id="pdp-main-img" src="assets/online_0.JPG" alt="Sản phẩm Ulife" />
+          <button class="pdp-stage-arrow prev" type="button" onclick="stepGallery(-1)">‹</button>
+          <button class="pdp-stage-arrow next" type="button" onclick="stepGallery(1)">›</button>
+        </div>
+      </div>
+
+      <!-- Buy Box -->
+      <div>
+        <h1 class="pdp-title" id="pdp-title">Áo khoác chần bông nữ cổ cao siêu nhẹ</h1>
+        <div class="pdp-sku" id="pdp-sku">SKU: 2400066460158</div>
+        <div class="pdp-meta-row">
+          <span class="pdp-stars">★★★★★</span>
+          <strong id="pdp-rating-txt">5 sao</strong>
+          <span>|</span>
+          <span id="pdp-rev-count">6 đánh giá</span>
+          <span>|</span>
+          <span id="pdp-sold">394 đã bán</span>
+        </div>
+        <div class="pdp-tagline" id="pdp-tagline">Nhẹ tênh, giữ ấm, thoải mái ngày dài.</div>
+
+        <div class="pdp-old-line" id="pdp-old-line">Giá niêm yết cũ: 1.199.000đ</div>
+        <div class="pdp-price-row">
+          <div class="pdp-price-left">
+            <span class="pdp-sale-price" id="pdp-sale-price">699.300đ</span>
+            <span class="pdp-compare-price" id="pdp-compare-price">999.000đ</span>
+          </div>
+          <div class="pdp-stock"><span>Còn hàng</span><span class="pdp-stock-dot">✓</span></div>
+        </div>
+        <div class="pdp-discount-note" id="pdp-discount-note">Giảm 30% so với giá niêm yết</div>
+
+        <hr class="pdp-dashed" />
+
+        <div class="pdp-promo-title">KHUYẾN MÃI</div>
+        <div class="pdp-promo-line">
+          <span>🎁</span>
+          <span>Giao nhanh và <strong>miễn phí vận chuyển 0đ</strong> toàn quốc cho đơn hàng từ 490.000đ</span>
+        </div>
+        <div class="pdp-cream-tag" id="pdp-online-tag">Giá độc quyền online</div>
+
+        <hr class="pdp-dashed" />
+
+        <div class="pdp-label-row">MÀU SẮC <span id="pdp-color-name">| Hồng Phấn</span></div>
+        <div class="pdp-color-list" id="pdp-colors"></div>
+
+        <div class="pdp-label-row">KÍCH THƯỚC</div>
+        <div class="pdp-size-list" id="pdp-sizes"></div>
+
+        <div class="pdp-qty-row">
+          <div class="pdp-label-row" style="margin:0">CHỌN SỐ LƯỢNG</div>
+          <div class="pdp-stepper">
+            <button type="button" onclick="changeQty(-1)">−</button>
+            <span id="pdp-qty">1</span>
+            <button type="button" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <button class="pdp-size-guide-btn" type="button" onclick="openModal('modal-size')">📏 Hướng dẫn kích thước</button>
+        <div>
+          <a class="pdp-zalo-link" href="#zalo" onclick="event.preventDefault(); window.TL_HELPERS.showToast('Kết nối tư vấn viên Ulife Zalo OA!')">
+            <span class="pdp-zalo-pill">Zalo</span>
+            <span>Chat ngay để nhận tư vấn sản phẩm, đặt tour &amp; ưu đãi →</span>
+          </a>
+        </div>
+
+        <div class="pdp-cta-grid">
+          <button class="tl-btn-outline pdp-cta-btn" type="button" onclick="handleAdd(false)">🛒 Thêm giỏ hàng</button>
+          <button class="tl-btn-primary pdp-cta-btn" type="button" onclick="handleAdd(true)">🛍 Mua ngay</button>
+        </div>
+
+        <div id="pdp-channel-slot"></div>
+
+        <div class="pdp-policies">
+          <div class="pdp-policy-item"><span class="pdp-policy-icon">🚚</span>Được kiểm tra hàng và miễn phí giao hàng 0đ cho đơn từ 490.000đ</div>
+          <div class="pdp-policy-item"><span class="pdp-policy-icon">🔄</span>Được đổi hàng không vừa size trong 15 ngày (*)</div>
+          <div class="pdp-policy-item"><span class="pdp-policy-icon">💰</span>Để tránh bị lừa đảo Quý khách chỉ thanh toán khi đã nhận được hàng</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accordions -->
+    <section>
+      <div class="pdp-details-head">
+        <h2>MÔ TẢ SẢN PHẨM</h2>
+        <span id="pdp-code-label" style="font-size:13px;color:var(--tl-text-muted)">Mã SP: 40006646</span>
+      </div>
+      <div class="pdp-accordion">
+        <button class="pdp-acc-btn" type="button" onclick="toggleAcc(this)"><span>ĐẶC ĐIỂM SẢN PHẨM</span><span>^</span></button>
+        <div class="pdp-acc-body" id="pdp-desc-body"></div>
+      </div>
+      <div class="pdp-accordion collapsed">
+        <button class="pdp-acc-btn" type="button" onclick="toggleAcc(this)"><span>BẢNG SIZE, HƯỚNG DẪN SỬ DỤNG VÀ BẢO QUẢN</span><span>v</span></button>
+        <div class="pdp-acc-body">
+          <strong>BẢNG THÔNG SỐ KÍCH THƯỚC CHUẨN ULIFE</strong>
+          <table class="pdp-size-table">
+            <thead><tr><th>SIZE</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th></tr></thead>
+            <tbody>
+              <tr><td><strong>CHIỀU CAO (cm)</strong></td><td>148 - 160</td><td>155 - 160</td><td>160 - 165</td><td>163 - 168</td><td>166 - 172</td></tr>
+              <tr><td><strong>CÂN NẶNG (kg)</strong></td><td>42 - 48</td><td>48 - 54</td><td>54 - 60</td><td>60 - 67</td><td>67 - 74</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="pdp-accordion collapsed">
+        <button class="pdp-acc-btn" type="button" onclick="toggleAcc(this)"><span>THÀNH PHẦN, CHẤT LIỆU</span><span>v</span></button>
+        <div class="pdp-acc-body" id="pdp-mat-body"></div>
+      </div>
+    </section>
+
+    <!-- HOT NHẤT HÔM NAY -->
+    <section style="padding: 40px 0 16px;">
+      <h2 class="tl-section-heading">HOT NHẤT HÔM NAY</h2>
+      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:24px;" id="pdp-related"></div>
+    </section>
+
+    <!-- ĐÁNH GIÁ TỪ NGƯỜI MUA -->
+    <section class="pdp-reviews">
+      <h2 class="tl-section-heading" style="text-align:left; font-size:18px; color:var(--tl-text-primary);">ĐÁNH GIÁ TỪ NGƯỜI MUA</h2>
+      <div class="pdp-review-summary">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+            <span class="pdp-score-big">5/5</span>
+            <div>
+              <div class="pdp-stars">★★★★★</div>
+              <div style="font-size:12.5px;color:#737373" id="rev-total-txt">23 đánh giá hài lòng</div>
+            </div>
+          </div>
+          <div class="pdp-bar-row"><span>5 ★</span><div class="pdp-bar-track"><div class="pdp-bar-fill" style="width:94%"></div></div><span>22</span></div>
+          <div class="pdp-bar-row"><span>4 ★</span><div class="pdp-bar-track"><div class="pdp-bar-fill" style="width:6%"></div></div><span>1</span></div>
+          <div class="pdp-bar-row"><span>3 ★</span><div class="pdp-bar-track"><div class="pdp-bar-fill" style="width:0%"></div></div><span>0</span></div>
+          <div class="pdp-bar-row"><span>2 ★</span><div class="pdp-bar-track"><div class="pdp-bar-fill" style="width:0%"></div></div><span>0</span></div>
+          <div class="pdp-bar-row"><span>1 ★</span><div class="pdp-bar-track"><div class="pdp-bar-fill" style="width:0%"></div></div><span>0</span></div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:10px;">Hình ảnh thực tế từ người mua</div>
+          <div style="display:flex;gap:10px;">
+            <img src="assets/fav_0.png" style="width:72px;height:72px;object-fit:cover;border-radius:4px" alt="" />
+            <img src="assets/fav_2.jpg" style="width:72px;height:72px;object-fit:cover;border-radius:4px" alt="" />
+            <img src="assets/fav_7.jpg" style="width:72px;height:72px;object-fit:cover;border-radius:4px" alt="" />
+            <div style="width:72px;height:72px;border-radius:4px;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">+18</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdp-rev-filters">
+        <button class="pdp-rev-chip active" type="button">Tất cả</button>
+        <button class="pdp-rev-chip" type="button">5 sao</button>
+        <button class="pdp-rev-chip" type="button">4 sao</button>
+        <button class="pdp-rev-chip" type="button">3 sao</button>
+      </div>
+
+      <div class="pdp-rev-item">
+        <div class="pdp-rev-avatar">M</div>
+        <div>
+          <strong>Minh Anh</strong> <span class="pdp-stars" style="font-size:12px">★★★★★</span>
+          <div style="font-size:12px;color:#8C8C8C;margin:3px 0 6px;">Phân loại: Size M • Đã đánh giá ngày: 26/11/2026</div>
+          <p style="font-size:13px;">Chất vải nhẹ tênh, đường may chuẩn Nhật Bản, mặc rất ấm mà không bị bí. Giao hàng hỏa tốc cực nhanh!</p>
+        </div>
+      </div>
+      <div class="pdp-rev-item">
+        <div class="pdp-rev-avatar">H</div>
+        <div>
+          <strong>Hương Giang</strong> <span class="pdp-stars" style="font-size:12px">★★★★★</span>
+          <div style="font-size:12px;color:#8C8C8C;margin:3px 0 6px;">Phân loại: Size L • Đã đánh giá ngày: 19/11/2026</div>
+          <p style="font-size:13px;">Mua đợt sale giá độc quyền Online quá hời, đóng gói cẩn thận.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SẢN PHẨM BẠN ĐÃ XEM -->
+    <section style="padding: 16px 0 48px;">
+      <h2 class="tl-section-heading" style="text-align:left; font-size:18px; color:var(--tl-text-primary);">SẢN PHẨM BẠN ĐÃ XEM</h2>
+      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:20px;" id="pdp-viewed"></div>
+    </section>
+  </main>
+
+  <!-- Modal: Hướng dẫn kích thước -->
+  <div class="tl-modal-backdrop" id="modal-size" onclick="if(event.target===this) closeModal('modal-size')">
+    <div class="tl-modal">
+      <button class="tl-modal-close" type="button" onclick="closeModal('modal-size')">×</button>
+      <h3 style="font-size:17px;font-weight:700;margin-bottom:12px;">BẢNG THÔNG SỐ KÍCH THƯỚC ULIFE</h3>
+      <table class="pdp-size-table">
+        <thead><tr><th>SIZE</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Chiều cao (cm)</strong></td><td>148 - 160</td><td>155 - 160</td><td>160 - 165</td><td>163 - 168</td><td>166 - 172</td></tr>
+          <tr><td><strong>Cân nặng (kg)</strong></td><td>42 - 48</td><td>48 - 54</td><td>54 - 60</td><td>60 - 67</td><td>67 - 74</td></tr>
+          <tr><td><strong>Vòng ngực (cm)</strong></td><td>78 - 82</td><td>82 - 86</td><td>86 - 90</td><td>90 - 96</td><td>96 - 102</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal: Cửa hàng còn hàng -->
+  <div class="tl-modal-backdrop" id="modal-stores" onclick="if(event.target===this) closeModal('modal-stores')">
+    <div class="tl-modal">
+      <button class="tl-modal-close" type="button" onclick="closeModal('modal-stores')">×</button>
+      <h3 style="font-size:17px;font-weight:700;margin-bottom:16px;">Cửa hàng có sẵn sản phẩm</h3>
+      <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #eee;">
+        <img id="modal-store-img" src="assets/online_0.JPG" style="width:64px;height:84px;object-fit:cover;border-radius:4px;" alt="" />
+        <div>
+          <strong id="modal-store-title">Sản phẩm Ulife</strong>
+          <div style="font-size:12.5px;color:#545454;margin-top:4px;" id="modal-store-meta"></div>
+        </div>
+      </div>
+      <div id="modal-store-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+
+  <div id="tl-footer-root"></div>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/layout.js"></script>
+  <script>
+    let currentProd = null;
+    let galleryImgs = [];
+    let galleryIdx = 0;
+    let selectedColor = '';
+    let selectedSize = '';
+    let qty = 1;
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function toggleAcc(btn) {
+      const acc = btn.parentElement;
+      acc.classList.toggle('collapsed');
+      btn.lastElementChild.textContent = acc.classList.contains('collapsed') ? 'v' : '^';
+    }
+    function setGallery(i) {
+      galleryIdx = (i + galleryImgs.length) % galleryImgs.length;
+      document.getElementById('pdp-main-img').src = galleryImgs[galleryIdx];
+      document.querySelectorAll('.pdp-thumb').forEach((t, idx) => t.classList.toggle('active', idx === galleryIdx));
+    }
+    function stepGallery(delta) { setGallery(galleryIdx + delta); }
+    function changeQty(delta) {
+      qty = Math.max(1, qty + delta);
+      document.getElementById('pdp-qty').textContent = String(qty);
+    }
+    function handleAdd(buyNow) {
+      window.TL_HELPERS.addToCart({
+        id: currentProd.id,
+        name: currentProd.name,
+        price: currentProd.salePrice,
+        comparePrice: currentProd.comparePrice,
+        img: currentProd.mainImg,
+        color: selectedColor,
+        size: selectedSize,
+        qty
+      });
+      if (buyNow) window.location.href = 'cart.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const id = new URLSearchParams(window.location.search).get('id') || '40006646';
+      currentProd = window.TL_DATA.products.find(p => p.id === id) || window.TL_DATA.products[2];
+      document.title = `${currentProd.name} | Ulife.vn`;
+
+      document.getElementById('pdp-cat-link').textContent = currentProd.subCategory;
+      document.getElementById('pdp-cat-link').href = `category.html?cat=${currentProd.group || currentProd.category}`;
+      document.getElementById('pdp-bread-name').textContent = currentProd.name;
+      document.getElementById('pdp-title').textContent = currentProd.name;
+      document.getElementById('pdp-sku').textContent = `SKU: ${currentProd.sku}`;
+      document.getElementById('pdp-rev-count').textContent = `${currentProd.reviewCount} đánh giá`;
+      document.getElementById('pdp-sold').textContent = `${currentProd.soldCount} đã bán`;
+      document.getElementById('pdp-tagline').textContent = currentProd.tagline;
+      document.getElementById('pdp-old-line').textContent = `Giá niêm yết cũ: ${window.TL_HELPERS.formatVND(currentProd.oldListPrice)}`;
+      document.getElementById('pdp-sale-price').textContent = window.TL_HELPERS.formatVND(currentProd.salePrice);
+      document.getElementById('pdp-compare-price').textContent = window.TL_HELPERS.formatVND(currentProd.comparePrice);
+      document.getElementById('pdp-discount-note').textContent = `Giảm ${currentProd.discountPct}% so với giá niêm yết cũ`;
+      document.getElementById('pdp-online-tag').style.display = currentProd.onlineExclusive ? 'inline-block' : 'none';
+      document.getElementById('pdp-code-label').textContent = `Mã SP: ${currentProd.id}`;
+      document.getElementById('pdp-desc-body').textContent = currentProd.description;
+      document.getElementById('pdp-mat-body').textContent = currentProd.material;
+
+      galleryImgs = currentProd.gallery && currentProd.gallery.length ? currentProd.gallery : [currentProd.mainImg];
+      const thumbsRoot = document.getElementById('pdp-thumbs');
+      galleryImgs.forEach((src, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `pdp-thumb ${i === 0 ? 'active' : ''}`;
+        b.innerHTML = `<img src="${src}" alt="" />`;
+        b.onclick = () => setGallery(i);
+        thumbsRoot.appendChild(b);
+      });
+      setGallery(0);
+
+      const colorsRoot = document.getElementById('pdp-colors');
+      selectedColor = currentProd.swatches[0]?.name || 'Mặc định';
+      document.getElementById('pdp-color-name').textContent = `| ${selectedColor}`;
+      currentProd.swatches.forEach((sw, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `pdp-color-btn ${i === 0 ? 'active' : ''}`;
+        b.title = sw.name;
+        b.innerHTML = `<img src="${sw.thumb}" alt="${sw.name}" />`;
+        b.onclick = () => {
+          colorsRoot.querySelectorAll('.pdp-color-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          selectedColor = sw.name;
+          document.getElementById('pdp-color-name').textContent = `| ${sw.name}`;
+          document.getElementById('pdp-main-img').src = sw.img;
+        };
+        colorsRoot.appendChild(b);
+      });
+
+      const sizesRoot = document.getElementById('pdp-sizes');
+      selectedSize = currentProd.sizes[0] || 'Free Size';
+      currentProd.sizes.forEach((sz, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `pdp-size-pill ${i === 0 ? 'active' : ''}`;
+        b.textContent = sz;
+        b.onclick = () => {
+          sizesRoot.querySelectorAll('.pdp-size-pill').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          selectedSize = sz;
+        };
+        sizesRoot.appendChild(b);
+      });
+
+      const chSlot = document.getElementById('pdp-channel-slot');
+      if (currentProd.omnichannel) {
+        chSlot.innerHTML = `
+          <div class="pdp-omni-grid">
+            <button class="pdp-omni-btn express" type="button" onclick="window.TL_HELPERS.showToast('Hỗ trợ giao hỏa tốc 3h nội thành Hà Nội (08:00 - 17:00)')">
+              <strong>Tư vấn giao hỏa tốc 3h</strong>
+              <span>Nội thành Hà Nội (Từ 08:00 - 17:00)</span>
+            </button>
+            <button class="pdp-omni-btn stores" type="button" onclick="openStoreModal()">🗺 Cửa hàng còn hàng</button>
+          </div>
+        `;
+      } else {
+        chSlot.innerHTML = `<button class="pdp-channel-full" type="button">🎁 Sản phẩm độc quyền kênh Online</button>`;
+      }
+
+      const relRoot = document.getElementById('pdp-related');
+      window.TL_DATA.products.filter(p => p.id !== currentProd.id).slice(0, 5).forEach(p => relRoot.appendChild(window.renderProductCard(p)));
+
+      const viewRoot = document.getElementById('pdp-viewed');
+      window.TL_DATA.products.slice(4, 9).forEach(p => viewRoot.appendChild(window.renderProductCard(p)));
+    });
+
+    function openStoreModal() {
+      document.getElementById('modal-store-img').src = currentProd.mainImg;
+      document.getElementById('modal-store-title').textContent = currentProd.name;
+      document.getElementById('modal-store-meta').textContent = `Màu sắc: ${selectedColor} • Kích thước: ${selectedSize}`;
+      const listRoot = document.getElementById('modal-store-list');
+      listRoot.innerHTML = window.TL_DATA.stores.map(s => `
+        <div style="border:1px solid #E5E5E5;border-radius:6px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <strong>${s.name}</strong>
+            <div style="font-size:12px;color:#545454;margin-top:2px;">${s.address}</div>
+            <div style="font-size:12px;color:#8C8C8C;">Giờ mở cửa: ${s.hours} • SĐT: ${s.phone}</div>
+          </div>
+          <span style="font-size:12px;font-weight:700;color:#128A00;white-space:nowrap;">${s.stock}</span>
+        </div>
+      `).join('');
+      openModal('modal-stores');
+    }
+  </script>
+</body>
+</html>

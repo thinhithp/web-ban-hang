@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tin tức &amp; Sự kiện Ulife | Ulife.vn</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/global.css" />
+  <style>
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 12px 0 56px; }
+    .news-card { border: 1px solid var(--tl-border-light); border-radius: 8px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+    .news-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .news-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .news-tag { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; color: var(--tl-red); background: var(--tl-bg-cream); padding: 4px 10px; border-radius: 4px; }
+    .news-card h2 { font-size: 16px; font-weight: 700; line-height: 1.45; }
+    .news-card p { font-size: 13px; color: var(--tl-text-secondary); line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div id="tl-header-root"></div>
+  <main class="tl-container">
+    <nav class="tl-breadcrumb">
+      <a href="index.html">Trang chủ</a><span class="sep">|</span>
+      <span class="current">Tin tức Ulife</span>
+    </nav>
+    <h1 style="font-size:22px;font-weight:700;color:var(--tl-red);margin-bottom:18px;">TIN TỨC &amp; SỰ KIỆN ULIFE</h1>
+    <div class="news-grid" id="news-grid"></div>
+  </main>
+  <div id="tl-footer-root"></div>
+  <script src="scripts/data.js"></script>
+  <script src="scripts/layout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('news-grid').innerHTML = window.TL_DATA.news.map(n => `
+        <article class="news-card" id="${n.id}">
+          <img src="${n.img}" alt="${n.title}" />
+          <div class="news-body">
+            <span class="news-tag">${n.tag} • ${n.date}</span>
+            <h2>${n.title}</h2>
+            <p>${n.excerpt}</p>
+          </div>
+        </article>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

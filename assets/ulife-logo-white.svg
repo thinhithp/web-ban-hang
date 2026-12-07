@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 36" width="156" height="36" fill="none">
+  <rect x="1" y="3" width="30" height="30" rx="8" fill="#C92127"/>
+  <path d="M10 11V19C10 22.3137 12.6863 25 16 25C19.3137 25 22 22.3137 22 19V11" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="16" cy="11" r="2.2" fill="#F7F0E4"/>
+  <text x="40" y="25" font-family="'Be Vietnam Pro', 'Montserrat', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="1.6" fill="#FFFFFF">ULIFE</text>
+</svg>

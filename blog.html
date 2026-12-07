@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Du Lịch — Cẩm Nang &amp; Phối Đồ | Ulife.vn</title>
+  <meta name="description" content="Cẩm nang & kinh nghiệm du lịch cùng bí quyết phối đồ theo điểm đến (Nhật Bản, Đà Lạt, Phú Quốc, Sa Pa) chuẩn SEO & GEO kết nối sản phẩm Ulife." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Ulife Blog Du Lịch - Cẩm Nang & Kinh Nghiệm & Phối Đồ (SEO/GEO)",
+    "publisher": { "@type": "Organization", "name": "Ulife.vn" },
+    "about": ["Cẩm nang & Kinh nghiệm du lịch", "Phối đồ du lịch", "SEO & GEO Ulife"]
+  }
+  </script>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/global.css" />
+  <style>
+    .blog-hero {
+      background: linear-gradient(120deg, var(--tl-bg-cream) 0%, #FFF8F2 100%);
+      border: 1px solid var(--tl-border-light); border-radius: 10px;
+      padding: 28px 34px; margin-bottom: 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 28px;
+    }
+    .blog-hero-tag {
+      display: inline-block; background: var(--tl-red); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .blog-hero h1 { font-size: 25px; font-weight: 800; color: var(--tl-text-primary); line-height: 1.3; margin-bottom: 8px; }
+    .blog-hero p { font-size: 14px; color: var(--tl-text-secondary); line-height: 1.65; max-width: 720px; }
+
+    /* Topic tabs: Cẩm nang & Kinh nghiệm | Phối đồ du lịch */
+    .blog-topic-tabs {
+      display: flex; gap: 10px; border-bottom: 2px solid var(--tl-border-light);
+      margin-bottom: 16px;
+    }
+    .blog-topic-tab {
+      background: none; border: none; padding: 10px 20px; font-size: 14px; font-weight: 700;
+      color: var(--tl-text-secondary); cursor: pointer; position: relative; bottom: -2px;
+      border-bottom: 3px solid transparent;
+    }
+    .blog-topic-tab.active {
+      color: var(--tl-red); border-bottom-color: var(--tl-red);
+    }
+
+    .geo-filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 24px;
+    }
+    .geo-pill {
+      padding: 7px 15px; border-radius: 999px; border: 1px solid var(--tl-border-muted);
+      background: #fff; font-size: 12.5px; font-weight: 600; color: var(--tl-text-secondary); cursor: pointer;
+      transition: all 0.15s;
+    }
+    .geo-pill:hover, .geo-pill.active {
+      background: var(--tl-red); border-color: var(--tl-red); color: #fff;
+    }
+    .blog-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 36px;
+    }
+    .blog-card {
+      border: 1px solid var(--tl-border-light); border-radius: 10px; overflow: hidden;
+      background: #fff; display: flex; flex-direction: column; transition: box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .blog-card:hover { box-shadow: var(--tl-shadow-card); }
+    .blog-card.selected { border-color: var(--tl-red); box-shadow: 0 0 0 2px rgba(201,33,39,0.12); }
+    .blog-card-img { aspect-ratio: 16 / 9; overflow: hidden; position: relative; background: var(--tl-bg-surface); }
+    .blog-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .blog-card:hover .blog-card-img img { transform: scale(1.03); }
+    .blog-geo-badge {
+      position: absolute; left: 14px; bottom: 14px; background: rgba(16,16,16,0.78); color: #fff;
+      font-size: 11.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+    }
+    .blog-card-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .blog-meta-row { display: flex; gap: 10px; align-items: center; font-size: 12px; color: var(--tl-text-muted); }
+    .blog-cat-pill { background: var(--tl-bg-cream); color: var(--tl-red); font-weight: 700; padding: 3px 9px; border-radius: 4px; }
+    .blog-card h2 { font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--tl-text-primary); }
+    .blog-card p { font-size: 13.5px; color: var(--tl-text-secondary); line-height: 1.6; }
+
+    /* Featured SEO / GEO Reader Panel */
+    .blog-reader {
+      border: 1px solid var(--tl-border-light); border-radius: 10px; background: #fff;
+      padding: 32px 36px; margin-bottom: 56px; box-shadow: var(--tl-shadow-card);
+    }
+    .blog-reader-head { border-bottom: 1px solid var(--tl-border-light); padding-bottom: 18px; margin-bottom: 22px; }
+    .blog-reader-head h2 { font-size: 22px; font-weight: 800; line-height: 1.38; margin: 10px 0 8px; }
+    .geo-ai-box {
+      background: var(--tl-bg-cream); border-left: 4px solid var(--tl-red);
+      padding: 16px 20px; border-radius: 6px; margin-bottom: 22px;
+    }
+    .geo-ai-box strong { display: block; font-size: 12.5px; color: var(--tl-red); text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.4px; }
+    .geo-ai-box p { font-size: 13.5px; line-height: 1.65; color: var(--tl-text-primary); }
+    .blog-article-paragraphs p { font-size: 14.5px; line-height: 1.75; color: var(--tl-text-secondary); margin-bottom: 14px; }
+    .blog-faq-box {
+      background: var(--tl-bg-surface); border-radius: 8px; padding: 20px 24px; margin: 24px 0 30px;
+    }
+    .blog-faq-box h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--tl-text-primary); }
+    .blog-faq-item { margin-bottom: 12px; }
+    .blog-faq-item:last-child { margin-bottom: 0; }
+    .blog-faq-item strong { display: block; font-size: 13.5px; color: var(--tl-red); margin-bottom: 3px; }
+    .blog-faq-item span { font-size: 13px; color: var(--tl-text-secondary); line-height: 1.55; }
+    .blog-shop-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div id="tl-header-root"></div>
+
+  <main class="tl-container">
+    <nav class="tl-breadcrumb" aria-label="breadcrumb">
+      <a href="index.html">Trang chủ</a>
+      <span class="sep">|</span>
+      <span class="current" id="blog-bread">Blog Du Lịch (Cẩm nang &amp; Phối đồ)</span>
+    </nav>
+
+    <section class="blog-hero">
+      <div>
+        <span class="blog-hero-tag">ULIFE BLOG DU LỊCH</span>
+        <h1>CẨM NANG &amp; KINH NGHIỆM — PHỐI ĐỒ DU LỊCH</h1>
+        <p>Tổng hợp <strong>Cẩm nang &amp; Kinh nghiệm</strong> du lịch theo từng điểm đến (lịch trình, thời tiết, skincare) và bí quyết <strong>Phối đồ du lịch</strong> gọn nhẹ, hợp thời tiết cùng các sản phẩm Ulife.</p>
+      </div>
+      <a class="tl-btn-primary" href="gallery.html" style="white-space:nowrap;">Xem Ảnh đẹp ›</a>
+    </section>
+
+    <div class="blog-topic-tabs" id="blog-topic-tabs">
+      <button class="blog-topic-tab active" type="button" data-topic="all">Tất cả bài viết</button>
+      <button class="blog-topic-tab" type="button" data-topic="cam-nang">Cẩm nang &amp; Kinh nghiệm</button>
+      <button class="blog-topic-tab" type="button" data-topic="phoi-do">Phối đồ du lịch</button>
+    </div>
+
+    <div class="geo-filter-bar" id="geo-filter-bar">
+      <span style="font-size:13px;font-weight:700;color:var(--tl-text-primary);">Điểm đến:</span>
+      <button class="geo-pill active" type="button" data-geo="all">Tất cả điểm đến</button>
+      <button class="geo-pill" type="button" data-geo="Nhật Bản">Nhật Bản • Kyoto</button>
+      <button class="geo-pill" type="button" data-geo="Đà Lạt">Đà Lạt • Lâm Đồng</button>
+      <button class="geo-pill" type="button" data-geo="Phú Quốc">Phú Quốc • Kiên Giang</button>
+      <button class="geo-pill" type="button" data-geo="Sa Pa">Sa Pa • Tây Bắc</button>
+    </div>
+
+    <div class="blog-grid" id="blog-grid"></div>
+
+    <article class="blog-reader" id="blog-reader"></article>
+  </main>
+
+  <div id="tl-footer-root"></div>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/layout.js"></script>
+  <script>
+    let activeTopic = 'all';
+    let activeGeo = 'all';
+    let selectedBlogId = window.TL_DATA.travelBlogs[0].id;
+
+    function getFilteredBlogs() {
+      return window.TL_DATA.travelBlogs.filter(b => {
+        const matchTopic = activeTopic === 'all' || b.topic === activeTopic;
+        const matchGeo = activeGeo === 'all' || b.geoRegion.toLowerCase().includes(activeGeo.toLowerCase());
+        return matchTopic && matchGeo;
+      });
+    }
+
+    function renderBlogs() {
+      const list = getFilteredBlogs();
+      if (!list.some(b => b.id === selectedBlogId) && list.length) {
+        selectedBlogId = list[0].id;
+      }
+      const grid = document.getElementById('blog-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:32px;text-align:center;background:#fafafa;border-radius:8px;color:#737373;">Chưa có bài viết cho bộ lọc này. Hãy chọn "Tất cả điểm đến" hoặc chuyển chuyên mục khác.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(b => `
+        <article class="blog-card ${b.id === selectedBlogId ? 'selected' : ''}" onclick="selectBlog('${b.id}')">
+          <div class="blog-card-img">
+            <img src="${b.img}" alt="${b.title}" />
+            <span class="blog-geo-badge">📍 ${b.geoRegion}</span>
+          </div>
+          <div class="blog-card-body">
+            <div class="blog-meta-row">
+              <span class="blog-cat-pill">${b.category}</span>
+              <span>${b.date}</span>
+              <span>• ${b.readTime}</span>
+            </div>
+            <h2>${b.title}</h2>
+            <p>${b.excerpt}</p>
+            <span style="font-size:13px;font-weight:700;color:var(--tl-red);margin-top:auto;">Đọc chi tiết &amp; Xem sản phẩm gợi ý →</span>
+          </div>
+        </article>
+      `).join('');
+
+      renderReader();
+    }
+
+    function renderReader() {
+      const post = window.TL_DATA.travelBlogs.find(b => b.id === selectedBlogId) || window.TL_DATA.travelBlogs[0];
+      const relatedProds = (post.relatedProductIds || [])
+        .map(id => window.TL_DATA.products.find(p => p.id === id))
+        .filter(Boolean);
+
+      const reader = document.getElementById('blog-reader');
+      reader.innerHTML = `
+        <div class="blog-reader-head">
+          <div class="blog-meta-row">
+            <span class="blog-cat-pill">📍 ${post.geoRegion}</span>
+            <span>${post.category}</span>
+            <span>• ${post.date}</span>
+          </div>
+          <h2>${post.title}</h2>
+        </div>
+
+        <div class="geo-ai-box">
+          <strong>Tóm tắt nhanh điểm đến</strong>
+          <p>${post.summaryForAI}</p>
+        </div>
+
+        <div class="blog-article-paragraphs">
+          ${post.content.map(p => `<p>${p}</p>`).join('')}
+        </div>
+
+        <div class="blog-faq-box">
+          <h3>Câu hỏi thường gặp</h3>
+          ${post.faqs.map(f => `
+            <div class="blog-faq-item">
+              <strong>Hỏi: ${f.q}</strong>
+              <span>Đáp: ${f.a}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div>
+          <h3 style="font-size:17px;font-weight:800;color:var(--tl-red);text-transform:uppercase;">
+            Sản phẩm &amp; Tour Ulife khuyên dùng cho điểm đến ${post.geoRegion.split('•')[0].trim()}
+          </h3>
+          <div class="blog-shop-grid" id="blog-shop-grid"></div>
+        </div>
+      `;
+
+      const shopGrid = document.getElementById('blog-shop-grid');
+      relatedProds.forEach(p => shopGrid.appendChild(window.renderProductCard(p)));
+    }
+
+    function selectBlog(id) {
+      selectedBlogId = id;
+      renderBlogs();
+      document.getElementById('blog-reader').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlTopic = new URLSearchParams(window.location.search).get('topic');
+      if (urlTopic === 'cam-nang' || urlTopic === 'phoi-do') {
+        activeTopic = urlTopic;
+        document.querySelectorAll('.blog-topic-tab').forEach(t => {
+          t.classList.toggle('active', t.dataset.topic === activeTopic);
+        });
+        document.getElementById('blog-bread').textContent =
+          activeTopic === 'cam-nang' ? 'Blog Du Lịch | Cẩm nang & Kinh nghiệm' : 'Blog Du Lịch | Phối đồ du lịch';
+      }
+
+      document.querySelectorAll('.blog-topic-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.blog-topic-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          activeTopic = tab.dataset.topic;
+          renderBlogs();
+        });
+      });
+
+      document.querySelectorAll('.geo-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.geo-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeGeo = btn.dataset.geo;
+          renderBlogs();
+        });
+      });
+
+      renderBlogs();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh mục sản phẩm & Tour du lịch | Ulife.vn</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/global.css" />
+  <style>
+    .plp-layout {
+      display: grid;
+      grid-template-columns: 225px 1fr;
+      gap: 32px;
+      padding-bottom: 48px;
+      align-items: start;
+    }
+    .plp-sidebar {
+      border-right: 1px solid var(--tl-border-light);
+      padding-right: 18px;
+    }
+    .plp-filter-group {
+      border-bottom: 1px solid var(--tl-border-light);
+      padding: 14px 0;
+    }
+    .plp-filter-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; font-weight: 700; color: var(--tl-text-primary);
+      cursor: pointer; user-select: none;
+    }
+    .plp-filter-body { margin-top: 12px; }
+    .plp-filter-group.collapsed .plp-filter-body { display: none; }
+
+    .plp-price-slider { width: 100%; accent-color: var(--tl-red); }
+    .plp-price-labels {
+      display: flex; justify-content: space-between; font-size: 12px; color: var(--tl-text-secondary); margin-top: 6px;
+    }
+    .plp-color-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .plp-color-chip {
+      width: 24px; height: 24px; border-radius: 50%; border: 1px solid #ddd; cursor: pointer;
+    }
+    .plp-color-chip.active { outline: 2px solid var(--tl-red); outline-offset: 2px; }
+    .plp-check-list { display: flex; flex-direction: column; gap: 8px; }
+    .plp-check-item {
+      display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--tl-text-secondary); cursor: pointer;
+    }
+
+    .plp-h1 {
+      font-size: 20px; font-weight: 700; color: var(--tl-text-primary); margin-bottom: 16px;
+    }
+    .plp-toolbar {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .plp-sort-wrap { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .plp-sort-select {
+      height: 34px; border: 1px solid var(--tl-border-muted); border-radius: 4px; padding: 0 10px;
+      font-size: 12.5px; background: #fff;
+    }
+    .plp-count { font-size: 13px; color: var(--tl-text-muted); }
+
+    .plp-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px 14px;
+    }
+    .plp-load-more { text-align: center; margin: 36px 0 44px; }
+    .plp-load-btn {
+      background: var(--tl-bg-button-dark); color: #fff; border: none; border-radius: 4px;
+      padding: 11px 36px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .plp-seo-box {
+      border-top: 1px solid var(--tl-border-light); padding-top: 28px;
+      color: var(--tl-text-secondary); font-size: 13.5px; line-height: 1.75;
+    }
+    .plp-seo-box h2 { font-size: 17px; font-weight: 700; color: var(--tl-text-primary); margin-bottom: 10px; }
+    .plp-seo-box h3 { font-size: 14.5px; font-weight: 700; color: var(--tl-text-primary); margin: 16px 0 6px; }
+  </style>
+</head>
+<body>
+  <div id="tl-header-root"></div>
+
+  <main class="tl-container">
+    <nav class="tl-breadcrumb" aria-label="breadcrumb">
+      <a href="index.html">Trang chủ</a>
+      <span class="sep">|</span>
+      <span class="current" id="plp-breadcrumb">Tất cả sản phẩm &amp; Tour du lịch Ulife</span>
+    </nav>
+
+    <div class="plp-layout">
+      <!-- Left Filter Sidebar -->
+      <aside class="plp-sidebar">
+        <div class="plp-filter-group">
+          <div class="plp-filter-head"><span>Khoảng giá tối đa</span></div>
+          <div class="plp-filter-body">
+            <input class="plp-price-slider" id="filter-price" type="range" min="200000" max="35000000" step="100000" value="35000000" />
+            <div class="plp-price-labels">
+              <span>200.000đ</span>
+              <span id="filter-price-val">35.000.000đ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="plp-filter-group">
+          <div class="plp-filter-head" onclick="toggleFilter(this)"><span>Ngành hàng chính</span><span>−</span></div>
+          <div class="plp-filter-body">
+            <div class="plp-check-list" id="filter-cats">
+              <label class="plp-check-item"><input type="checkbox" value="thoi-trang" /> Thời trang &amp; Thu Đông</label>
+              <label class="plp-check-item"><input type="checkbox" value="my-pham" /> Mỹ phẩm &amp; Skincare</label>
+              <label class="plp-check-item"><input type="checkbox" value="gia-dung" /> Đồ gia dụng &amp; Sống xanh</label>
+              <label class="plp-check-item"><input type="checkbox" value="suc-khoe" /> Sức khỏe &amp; Thư giãn</label>
+              <label class="plp-check-item"><input type="checkbox" value="ao-phao" /> Áo khoác lông vũ &amp; phao</label>
+              <label class="plp-check-item"><input type="checkbox" value="do-lot" /> Đồ lót</label>
+              <label class="plp-check-item"><input type="checkbox" value="giay-dep" /> Giày thể thao</label>
+              <label class="plp-check-item"><input type="checkbox" value="tour-trong-nuoc" /> Tour du lịch trong nước</label>
+              <label class="plp-check-item"><input type="checkbox" value="tour-nuoc-ngoai" /> Tour du lịch nước ngoài</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="plp-filter-group collapsed">
+          <div class="plp-filter-head" onclick="toggleFilter(this)"><span>Màu sắc / Phiên bản</span><span>+</span></div>
+          <div class="plp-filter-body">
+            <div class="plp-color-chips">
+              <button class="plp-color-chip" style="background:#1A1A1A" title="Đen" onclick="toggleChip(this)"></button>
+              <button class="plp-color-chip" style="background:#E6DCD0" title="Be" onclick="toggleChip(this)"></button>
+              <button class="plp-color-chip" style="background:#F7CFD6" title="Hồng" onclick="toggleChip(this)"></button>
+              <button class="plp-color-chip" style="background:#BDD3E8" title="Xanh nhạt" onclick="toggleChip(this)"></button>
+              <button class="plp-color-chip" style="background:#263959" title="Navy" onclick="toggleChip(this)"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="plp-filter-group collapsed">
+          <div class="plp-filter-head" onclick="toggleFilter(this)"><span>Đối tượng</span><span>+</span></div>
+          <div class="plp-filter-body">
+            <div class="plp-check-list" id="filter-targets">
+              <label class="plp-check-item"><input type="checkbox" value="nu" /> Nữ</label>
+              <label class="plp-check-item"><input type="checkbox" value="nam" /> Nam</label>
+              <label class="plp-check-item"><input type="checkbox" value="gia-dinh" /> Gia đình &amp; Du lịch</label>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Product Area -->
+      <section>
+        <h1 class="plp-h1" id="plp-title">Tất cả sản phẩm &amp; Tour du lịch Ulife</h1>
+
+        <div class="plp-toolbar">
+          <div class="plp-sort-wrap">
+            <span>Sắp xếp theo</span>
+            <select class="plp-sort-select" id="plp-sort">
+              <option value="default">Mặc định</option>
+              <option value="price-asc">Giá: Thấp đến Cao</option>
+              <option value="price-desc">Giá: Cao đến Thấp</option>
+              <option value="discount">Giảm giá nhiều nhất</option>
+            </select>
+          </div>
+          <div class="plp-count" id="plp-count">18 sản phẩm</div>
+        </div>
+
+        <div class="plp-grid" id="plp-grid"></div>
+
+        <div class="plp-load-more">
+          <button class="plp-load-btn" type="button" onclick="window.TL_HELPERS.showToast('Đã hiển thị toàn bộ danh mục Ulife phù hợp!')">Xem Thêm</button>
+        </div>
+
+        <div class="plp-seo-box">
+          <h2>Hệ Sinh Thái Sản Phẩm &amp; Trải Nghiệm Ulife</h2>
+          <p>Ulife mang đến giải pháp mua sắm toàn diện cho cuộc sống hiện đại: từ thời trang giữ ấm siêu nhẹ, áo chống nắng UPF50+, mỹ phẩm skincare dưỡng da chuẩn Nhật, đồ gia dụng tối giản đến các gói Tour du lịch Nhật Bản, Sa Pa, Phú Quốc, Đà Lạt được thiết kế trọn gói minh bạch.</p>
+          <h3>Gợi Ý Điểm Đến &amp; Sản Phẩm Phù Hợp Theo Mùa</h3>
+          <p>Bạn có thể tham khảo chuyên mục <a href="blog.html" style="color:var(--tl-red);font-weight:600;">Blog Du Lịch Ulife</a> và <a href="gallery.html" style="color:var(--tl-red);font-weight:600;">Thư Viện Ảnh Đẹp</a> để xem gợi ý phối đồ 3 lớp đi Sa Pa / Nhật Bản hay combo kem chống nắng đi Phú Quốc trước khi đặt hàng.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="tl-footer-root"></div>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/layout.js"></script>
+  <script>
+    function toggleFilter(head) {
+      const grp = head.parentElement;
+      grp.classList.toggle('collapsed');
+      head.lastElementChild.textContent = grp.classList.contains('collapsed') ? '+' : '−';
+    }
+    function toggleChip(btn) { btn.classList.toggle('active'); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const qCat = params.get('cat');
+      const qTarget = params.get('target');
+      const qOnline = params.get('online');
+      const qSearch = (params.get('q') || '').trim().toLowerCase();
+
+      if (qCat) {
+        const cb = document.querySelector(`#filter-cats input[value="${qCat}"]`);
+        if (cb) cb.checked = true;
+      }
+      if (qTarget) {
+        const cb = document.querySelector(`#filter-targets input[value="${qTarget}"]`);
+        if (cb) cb.checked = true;
+      }
+
+      const titles = {
+        'thoi-trang': 'Thời trang Thu Đông & Chống nắng Ulife',
+        'my-pham': 'Mỹ phẩm & Chăm sóc da chính hãng Ulife',
+        'gia-dung': 'Đồ gia dụng & Tiện ích sống xanh Ulife',
+        'tour-du-lich': 'Tour du lịch Ulife trọn gói',
+        'tour-trong-nuoc': 'Tour du lịch Trong Nước (Việt Nam) | Ulife',
+        'tour-nuoc-ngoai': 'Tour du lịch Nước Ngoài (Quốc Tế) | Ulife',
+        'suc-khoe': 'Sức khỏe & Hương thơm thư giãn Ulife',
+        'ao-phao': 'Áo khoác phao, áo khoác lông vũ Ulife siêu nhẹ',
+        'long-cuu': 'Áo khoác lông cừu Ulife mềm mịn giữ ấm',
+        'giu-nhiet': 'Áo giữ nhiệt WarmMax Ulife chính hãng',
+        'do-lot': 'Đồ lót Ulife êm ái từ lớp trong cùng',
+        'giay-dep': 'Giày thể thao & dạo phố Ulife',
+        'chong-nang': 'Áo chống nắng thông minh UPF50+ Ulife'
+      };
+      const heading = qSearch ? `Kết quả tìm kiếm cho "${params.get('q')}"` :
+        (qOnline ? 'Ưu đãi độc quyền Online Ulife' : (titles[qCat] || 'Tất cả sản phẩm Thời trang, Mỹ phẩm & Gia dụng Ulife'));
+      document.getElementById('plp-title').textContent = heading;
+      document.getElementById('plp-breadcrumb').textContent = heading;
+
+      const priceRange = document.getElementById('filter-price');
+      const priceVal = document.getElementById('filter-price-val');
+      const sortSel = document.getElementById('plp-sort');
+
+      function applyFilters() {
+        const maxPrice = Number(priceRange.value);
+        priceVal.textContent = maxPrice.toLocaleString('vi-VN') + 'đ';
+        const checkedCats = [...document.querySelectorAll('#filter-cats input:checked')].map(i => i.value);
+        const checkedTargets = [...document.querySelectorAll('#filter-targets input:checked')].map(i => i.value);
+
+        let list = window.TL_DATA.products.filter(p => {
+          if (p.salePrice > maxPrice) return false;
+          if (qOnline && !p.onlineExclusive) return false;
+          if (qOnline && p.group === 'tour-du-lich') return false;
+          if (!qCat && !qSearch && !checkedCats.length && p.group === 'tour-du-lich') return false;
+          if (qSearch && !p.name.toLowerCase().includes(qSearch) && !p.subCategory.toLowerCase().includes(qSearch)) return false;
+          if (checkedCats.length) {
+            if (!checkedCats.includes(p.category) && !checkedCats.includes(p.group)) return false;
+          } else if (qCat && qCat !== 'all') {
+            if (p.category !== qCat && p.group !== qCat) return false;
+          }
+          if (checkedTargets.length && !checkedTargets.includes(p.target)) return false;
+          return true;
+        });
+
+        const s = sortSel.value;
+        if (s === 'price-asc') list.sort((a, b) => a.salePrice - b.salePrice);
+        else if (s === 'price-desc') list.sort((a, b) => b.salePrice - a.salePrice);
+        else if (s === 'discount') list.sort((a, b) => b.discountPct - a.discountPct);
+
+        document.getElementById('plp-count').textContent = `${list.length} sản phẩm`;
+        const grid = document.getElementById('plp-grid');
+        grid.innerHTML = '';
+        list.forEach(p => grid.appendChild(window.renderProductCard(p)));
+      }
+
+      priceRange.addEventListener('input', applyFilters);
+      sortSel.addEventListener('change', applyFilters);
+      document.querySelectorAll('#filter-cats input, #filter-targets input').forEach(el => el.addEventListener('change', applyFilters));
+      applyFilters();
+    });
+  </script>
+</body>
+</html>

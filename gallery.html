@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ảnh Đẹp &amp; Lookbook Du Lịch | Ulife.vn</title>
+  <meta name="description" content="Bảng Ảnh đẹp giao diện Pinterest của Ulife: khám phá ảnh du lịch Kyoto, Đà Lạt, Sa Pa, Phú Quốc, Lookbook thời trang & skincare kèm thẻ sản phẩm Shop-the-Look." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ImageGallery",
+    "name": "Ulife Ảnh Đẹp - Pinterest Visual Discovery & Shop-the-Look",
+    "description": "Thư viện ghim ảnh đẹp phong cách Pinterest theo địa danh GEO kết nối trực tiếp sản phẩm Ulife."
+  }
+  </script>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/global.css" />
+  <style>
+    /* Pinterest-style Visual Board */
+    .pin-top-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 0 18px; position: sticky; top: 118px; z-index: 40;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    }
+    .pin-search-pill {
+      display: flex; align-items: center; gap: 10px; background: #EFEFEF;
+      border-radius: 999px; padding: 0 18px; height: 42px; min-width: 290px; flex: 1; max-width: 420px;
+    }
+    .pin-search-pill input {
+      border: none; background: transparent; outline: none; font-size: 13.5px; width: 100%;
+    }
+    .pin-chips {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .pin-chip {
+      padding: 9px 16px; border-radius: 999px; border: none; background: #F2F2F2;
+      font-size: 13px; font-weight: 700; color: var(--tl-text-primary); cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .pin-chip:hover { background: #E4E4E4; }
+    .pin-chip.active { background: #111111; color: #FFFFFF; }
+
+    /* True Pinterest Multi-Column Masonry */
+    .pin-masonry {
+      column-count: 5;
+      column-gap: 16px;
+      padding: 6px 0 64px;
+    }
+    @media (max-width: 1180px) { .pin-masonry { column-count: 4; } }
+    @media (max-width: 900px) { .pin-masonry { column-count: 3; } }
+    @media (max-width: 600px) { .pin-masonry { column-count: 2; } }
+
+    .pin-card {
+      break-inside: avoid;
+      margin-bottom: 18px;
+      cursor: zoom-in;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pin-media {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #F3EFE8;
+    }
+    .pin-media.tall img { aspect-ratio: 3 / 4; object-fit: cover; }
+    .pin-media.wide img { aspect-ratio: 16 / 11; object-fit: cover; }
+    .pin-media img {
+      width: 100%;
+      display: block;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .pin-card:hover .pin-media img {
+      filter: brightness(0.82);
+    }
+
+    /* Pinterest Hover Scrim Controls */
+    .pin-hover-ui {
+      position: absolute; inset: 0; padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      opacity: 0; transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+    .pin-card:hover .pin-hover-ui {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .pin-hover-top {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .pin-board-pill {
+      background: rgba(17,17,17,0.72); color: #fff; font-size: 11px; font-weight: 600;
+      padding: 5px 10px; border-radius: 999px;
+    }
+    .pin-save-btn {
+      background: #E60023; color: #fff; border: none; border-radius: 999px;
+      padding: 8px 16px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .pin-save-btn.saved { background: #111111; }
+    .pin-hover-bottom {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .pin-tag-pill {
+      background: rgba(255,255,255,0.92); color: #111; font-size: 11px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px;
+    }
+
+    .pin-meta {
+      padding: 2px 4px;
+    }
+    .pin-title {
+      font-size: 13px; font-weight: 700; color: var(--tl-text-primary); line-height: 1.35;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .pin-sub {
+      display: flex; align-items: center; justify-content: space-between; margin-top: 3px;
+      font-size: 11.5px; color: var(--tl-text-muted);
+    }
+
+    /* Pinterest Pin Detail Modal */
+    .pin-modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      z-index: 450; align-items: center; justify-content: center; padding: 24px;
+    }
+    .pin-modal-backdrop.open { display: flex; }
+    .pin-modal {
+      background: #fff; border-radius: 24px; max-width: 960px; width: 100%; max-height: 90vh;
+      overflow: hidden; display: grid; grid-template-columns: 1.05fr 1fr; position: relative;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+    }
+    .pin-modal-left {
+      background: #F6F4F0; display: flex; align-items: center; justify-content: center;
+      padding: 16px; max-height: 90vh;
+    }
+    .pin-modal-left img {
+      max-width: 100%; max-height: 82vh; border-radius: 16px; object-fit: contain;
+    }
+    .pin-modal-right {
+      padding: 24px 28px; overflow-y: auto; max-height: 90vh; display: flex; flex-direction: column; gap: 14px;
+    }
+    .pin-modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .pin-modal-close {
+      width: 34px; height: 34px; border-radius: 50%; border: none; background: #EFEFEF;
+      font-size: 20px; cursor: pointer;
+    }
+    .pin-shop-list { display: flex; flex-direction: column; gap: 10px; }
+    .pin-shop-row {
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+      border: 1px solid var(--tl-border-light); border-radius: 12px;
+    }
+    .pin-shop-row img { width: 50px; height: 66px; object-fit: cover; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div id="tl-header-root"></div>
+
+  <main class="tl-container">
+    <nav class="tl-breadcrumb" style="padding-bottom:6px;">
+      <a href="index.html">Trang chủ</a><span class="sep">|</span>
+      <span class="current">U life • Ảnh đẹp</span>
+    </nav>
+
+    <div class="pin-top-bar">
+      <div class="pin-search-pill">
+        <span>🔍</span>
+        <input id="pin-search" type="text" placeholder="Tìm ảnh đẹp Kyoto, Đà Lạt, Outfit, Skincare..." />
+      </div>
+      <div class="pin-chips" id="pin-chips">
+        <button class="pin-chip active" type="button" data-cat="all">Tất cả Ghim</button>
+        <button class="pin-chip" type="button" data-cat="Lookbook Du lịch">Outfit &amp; Lookbook</button>
+        <button class="pin-chip" type="button" data-cat="Tour & Thiên nhiên">Du lịch &amp; Thiên nhiên</button>
+        <button class="pin-chip" type="button" data-cat="Mỹ phẩm & Skincare">Skincare</button>
+        <button class="pin-chip" type="button" data-cat="Nhà cửa & Gia dụng">Gia dụng sống xanh</button>
+      </div>
+    </div>
+
+    <div class="pin-masonry" id="pin-masonry"></div>
+  </main>
+
+  <!-- Pinterest Pin Detail & Shop Modal -->
+  <div class="pin-modal-backdrop" id="pin-modal" onclick="if(event.target===this) closePinModal()">
+    <div class="pin-modal">
+      <div class="pin-modal-left">
+        <img id="pin-m-img" src="assets/tour_japan.jpg" alt="" />
+      </div>
+      <div class="pin-modal-right">
+        <div class="pin-modal-head">
+          <span class="pin-tag-pill" style="background:var(--tl-bg-cream);color:var(--tl-red);" id="pin-m-loc">📍 Kyoto</span>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <button class="pin-save-btn" id="pin-m-save" type="button">Lưu ghim</button>
+            <button class="pin-modal-close" type="button" onclick="closePinModal()">×</button>
+          </div>
+        </div>
+        <h2 id="pin-m-title" style="font-size:20px;font-weight:800;line-height:1.35;">Tiêu đề ảnh</h2>
+        <p id="pin-m-caption" style="font-size:13.5px;color:var(--tl-text-secondary);line-height:1.6;"></p>
+        <div style="font-size:11.5px;color:var(--tl-text-muted);" id="pin-m-seo"></div>
+        <hr style="border:none;border-top:1px solid #EFEFEF;" />
+        <strong style="font-size:13.5px;color:var(--tl-text-primary);">🏷️ Mua sản phẩm xuất hiện trong Ghim này:</strong>
+        <div class="pin-shop-list" id="pin-m-products"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tl-footer-root"></div>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/layout.js"></script>
+  <script>
+    let activePinCat = 'all';
+    let pinQuery = '';
+    const savedPins = new Set();
+
+    function toggleSavePin(e, id) {
+      if (e) e.stopPropagation();
+      if (savedPins.has(id)) {
+        savedPins.delete(id);
+        window.TL_HELPERS.showToast('Đã bỏ lưu ghim ảnh.');
+      } else {
+        savedPins.add(id);
+        window.TL_HELPERS.showToast('Đã lưu vào bảng Ảnh đẹp của bạn!');
+      }
+      renderPins();
+      const modalSave = document.getElementById('pin-m-save');
+      if (modalSave && modalSave.dataset.pinId === id) {
+        modalSave.textContent = savedPins.has(id) ? 'Đã lưu' : 'Lưu ghim';
+        modalSave.classList.toggle('saved', savedPins.has(id));
+      }
+    }
+
+    function renderPins() {
+      const q = pinQuery.trim().toLowerCase();
+      const list = window.TL_DATA.galleryItems.filter(g => {
+        const matchCat = activePinCat === 'all' || g.category === activePinCat;
+        const matchQ = !q || g.title.toLowerCase().includes(q) || g.location.toLowerCase().includes(q) || g.seoKeywords.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const root = document.getElementById('pin-masonry');
+      if (!list.length) {
+        root.innerHTML = '<p style="padding:40px 0;color:#737373;">Không tìm thấy ghim ảnh phù hợp.</p>';
+        return;
+      }
+
+      root.innerHTML = list.map(g => {
+        const isSaved = savedPins.has(g.id);
+        const ratioClass = g.ratio === 'wide' ? 'wide' : 'tall';
+        return `
+          <article class="pin-card" onclick="openPinModal('${g.id}')">
+            <div class="pin-media ${ratioClass}">
+              <img src="${g.img}" alt="${g.title} - ${g.location}" loading="lazy" />
+              <div class="pin-hover-ui">
+                <div class="pin-hover-top">
+                  <span class="pin-board-pill">📍 ${g.location}</span>
+                  <button class="pin-save-btn ${isSaved ? 'saved' : ''}" type="button" onclick="toggleSavePin(event, '${g.id}')">${isSaved ? 'Đã lưu' : 'Lưu'}</button>
+                </div>
+                <div class="pin-hover-bottom">
+                  <span class="pin-tag-pill">🏷️ ${(g.taggedProductIds || []).length} sản phẩm</span>
+                  <span class="pin-tag-pill">Xem ngay ↗</span>
+                </div>
+              </div>
+            </div>
+            <div class="pin-meta">
+              <div class="pin-title">${g.title}</div>
+              <div class="pin-sub">
+                <span>${g.category}</span>
+                <span>📍 ${g.location.split(',')[0]}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openPinModal(id) {
+      const g = window.TL_DATA.galleryItems.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById('pin-m-img').src = g.img;
+      document.getElementById('pin-m-img').alt = `${g.title} - ${g.location}`;
+      document.getElementById('pin-m-loc').textContent = `📍 ${g.location} • ${g.season}`;
+      document.getElementById('pin-m-title').textContent = g.title;
+      document.getElementById('pin-m-caption').textContent = g.caption;
+      document.getElementById('pin-m-seo').textContent = `Chủ đề: ${g.seoKeywords}`;
+
+      const saveBtn = document.getElementById('pin-m-save');
+      saveBtn.dataset.pinId = g.id;
+      saveBtn.textContent = savedPins.has(g.id) ? 'Đã lưu' : 'Lưu ghim';
+      saveBtn.classList.toggle('saved', savedPins.has(g.id));
+      saveBtn.onclick = () => toggleSavePin(null, g.id);
+
+      const prods = (g.taggedProductIds || []).map(pid => window.TL_DATA.products.find(p => p.id === pid)).filter(Boolean);
+      document.getElementById('pin-m-products').innerHTML = prods.map(p => `
+        <div class="pin-shop-row">
+          <img src="${p.mainImg}" alt="${p.name}" />
+          <div style="flex:1;min-width:0;">
+            <a href="product.html?id=${p.id}" style="font-size:13px;font-weight:700;display:block;margin-bottom:3px;">${p.name}</a>
+            <strong style="color:var(--tl-red);font-size:13.5px;">${window.TL_HELPERS.formatVND(p.salePrice)}</strong>
+          </div>
+          <a class="tl-btn-primary" style="padding:8px 14px;font-size:12px;border-radius:999px;" href="product.html?id=${p.id}">Xem ngay</a>
+        </div>
+      `).join('');
+
+      document.getElementById('pin-modal').classList.add('open');
+    }
+
+    function closePinModal() {
+      document.getElementById('pin-modal').classList.remove('open');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.pin-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pin-chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activePinCat = btn.dataset.cat;
+          renderPins();
+        });
+      });
+      document.getElementById('pin-search').addEventListener('input', (e) => {
+        pinQuery = e.target.value;
+        renderPins();
+      });
+      renderPins();
+    });
+  </script>
+</body>
+</html>

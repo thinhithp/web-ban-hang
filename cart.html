@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giỏ hàng &amp; Thanh toán | Ulife.vn</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/global.css" />
+  <style>
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 28px;
+      padding-bottom: 56px;
+      align-items: start;
+    }
+    .cart-box {
+      border: 1px solid var(--tl-border-light);
+      border-radius: 6px;
+      background: #fff;
+      padding: 20px 24px;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 84px 1fr auto;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--tl-border-light);
+      align-items: center;
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item img { width: 84px; height: 112px; object-fit: cover; border-radius: 4px; background: var(--tl-bg-surface); }
+    .cart-summary-row {
+      display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 12px; color: var(--tl-text-secondary);
+    }
+    .cart-summary-total {
+      display: flex; justify-content: space-between; font-size: 18px; font-weight: 700;
+      color: var(--tl-red); padding-top: 14px; border-top: 1px dashed var(--tl-border-muted); margin-bottom: 18px;
+    }
+    .cart-freeship {
+      background: var(--tl-bg-cream); color: var(--tl-text-primary);
+      padding: 10px 14px; border-radius: 4px; font-size: 12.5px; margin-bottom: 16px;
+    }
+    .cart-input {
+      width: 100%; height: 38px; border: 1px solid var(--tl-border-muted); border-radius: 4px;
+      padding: 0 12px; font-size: 13px; margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="tl-header-root"></div>
+
+  <main class="tl-container">
+    <nav class="tl-breadcrumb">
+      <a href="index.html">Trang chủ</a><span class="sep">|</span>
+      <span class="current">Giỏ hàng của bạn</span>
+    </nav>
+
+    <div class="cart-layout">
+      <div class="cart-box">
+        <h1 style="font-size:18px;font-weight:700;margin-bottom:14px;">GIỎ HÀNG CỦA BẠN</h1>
+        <div id="cart-items"></div>
+      </div>
+
+      <aside class="cart-box">
+        <h2 style="font-size:16px;font-weight:700;margin-bottom:14px;">THÔNG TIN ĐƠN HÀNG</h2>
+        <div class="cart-freeship" id="cart-freeship-msg">Miễn phí vận chuyển cho đơn hàng từ 490.000đ</div>
+        <div class="cart-summary-row"><span>Tạm tính</span><strong id="cart-subtotal">0đ</strong></div>
+        <div class="cart-summary-row"><span>Phí vận chuyển</span><strong id="cart-ship">0đ</strong></div>
+        <div class="cart-summary-total"><span>Tổng cộng</span><span id="cart-total">0đ</span></div>
+
+        <form id="checkout-form">
+          <input class="cart-input" name="customer_name" type="text" placeholder="Họ và tên người nhận *" required />
+          <input class="cart-input" name="customer_phone" type="tel" placeholder="Số điện thoại *" required />
+          <input class="cart-input" name="address" type="text" placeholder="Địa chỉ giao hàng chi tiết *" required />
+          <div id="checkout-feedback" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:4px;font-size:13px;line-height:1.45;"></div>
+          <button class="tl-btn-primary" id="checkout-submit-btn" style="width:100%;margin-top:6px;" type="submit">ĐẶT HÀNG NGAY</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <div id="tl-footer-root"></div>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/layout.js"></script>
+  <script>
+    let orderCompleted = false;
+
+    function renderCart() {
+      const cart = window.TL_HELPERS.getCart();
+      const root = document.getElementById('cart-items');
+      const submitBtn = document.getElementById('checkout-submit-btn');
+
+      if (!cart.length) {
+        root.innerHTML = orderCompleted
+          ? `<div style="padding:28px 12px;text-align:center;color:#059669;">
+               <div style="font-size:16px;font-weight:700;margin-bottom:6px;">✓ Cảm ơn bạn đã đặt hàng tại Ulife.vn!</div>
+               <div style="font-size:13.5px;color:#545454;margin-bottom:16px;">Đơn hàng đã được ghi nhận vào hệ thống và sẽ sớm được xác nhận qua điện thoại.</div>
+               <a class="tl-btn-primary" href="/san-pham" style="display:inline-block;">Tiếp tục mua sắm</a>
+             </div>`
+          : `<div style="padding:28px 12px;text-align:center;color:#737373;">
+               <div style="font-size:15px;font-weight:600;margin-bottom:8px;">Giỏ hàng của bạn đang trống.</div>
+               <a class="tl-btn-primary" href="/san-pham" style="display:inline-block;">Khám phá sản phẩm Ulife</a>
+             </div>`;
+        document.getElementById('cart-subtotal').textContent = '0đ';
+        document.getElementById('cart-ship').textContent = '0đ';
+        document.getElementById('cart-total').textContent = '0đ';
+        document.getElementById('cart-freeship-msg').textContent = 'Miễn phí vận chuyển cho đơn hàng từ 490.000đ';
+        if (submitBtn) submitBtn.disabled = true;
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = false;
+      let subtotal = 0;
+      root.innerHTML = cart.map((item, idx) => {
+        subtotal += item.price * item.qty;
+        return `
+          <div class="cart-item">
+            <img src="${item.img}" alt="${item.name}" />
+            <div>
+              <a href="product.html?id=${item.id}" style="font-weight:600;font-size:14px;">${item.name}</a>
+              <div style="font-size:12.5px;color:#737373;margin:4px 0 8px;">Màu: ${item.color} • ${item.size}</div>
+              <div style="color:var(--tl-red);font-weight:700;">${window.TL_HELPERS.formatVND(item.price)}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
+              <div style="display:flex;border:1px solid #ddd;border-radius:4px;height:30px;">
+                <button type="button" style="width:28px;border:none;background:#fff;cursor:pointer" onclick="updQty(${idx},-1)">−</button>
+                <span style="width:34px;text-align:center;line-height:28px;font-weight:600;">${item.qty}</span>
+                <button type="button" style="width:28px;border:none;background:#fff;cursor:pointer" onclick="updQty(${idx},1)">+</button>
+              </div>
+              <button type="button" style="border:none;background:none;color:#8C8C8C;font-size:12px;cursor:pointer" onclick="delItem(${idx})">Xóa</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const ship = subtotal >= 490000 ? 0 : 30000;
+      document.getElementById('cart-subtotal').textContent = window.TL_HELPERS.formatVND(subtotal);
+      document.getElementById('cart-ship').textContent = ship === 0 ? 'Miễn phí' : window.TL_HELPERS.formatVND(ship);
+      document.getElementById('cart-total').textContent = window.TL_HELPERS.formatVND(subtotal + ship);
+      document.getElementById('cart-freeship-msg').textContent = ship === 0
+        ? '✓ Đơn hàng của bạn đã đủ điều kiện Miễn phí vận chuyển 0đ!'
+        : `Mua thêm ${window.TL_HELPERS.formatVND(490000 - subtotal)} để được Miễn phí vận chuyển 0đ`;
+    }
+
+    function showCheckoutFeedback(message, isError) {
+      const box = document.getElementById('checkout-feedback');
+      if (!box) return;
+      box.style.display = 'block';
+      box.style.background = isError ? '#FEF2F2' : '#ECFDF5';
+      box.style.border = isError ? '1px solid #FECACA' : '1px solid #A7F3D0';
+      box.style.color = isError ? '#991B1B' : '#065F46';
+      box.textContent = message;
+    }
+
+    function updQty(idx, delta) {
+      const cart = window.TL_HELPERS.getCart();
+      cart[idx].qty = Math.max(1, cart[idx].qty + delta);
+      window.TL_HELPERS.saveCart(cart);
+      renderCart();
+    }
+    function delItem(idx) {
+      const cart = window.TL_HELPERS.getCart();
+      cart.splice(idx, 1);
+      window.TL_HELPERS.saveCart(cart);
+      renderCart();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCart();
+      document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const cart = window.TL_HELPERS.getCart();
+        if (!cart.length) {
+          showCheckoutFeedback('Giỏ hàng của bạn đang trống. Vui lòng chọn sản phẩm trước khi đặt hàng.', true);
+          return;
+        }
+        const btn = document.getElementById('checkout-submit-btn');
+        const fd = new FormData(e.target);
+        const subtotal = cart.reduce((s, x) => s + x.price * x.qty, 0);
+        const ship = subtotal >= 490000 ? 0 : 30000;
+        if (btn) { btn.disabled = true; btn.textContent = 'ĐANG GỬI ĐƠN HÀNG...'; }
+        try {
+          const res = await fetch('/api/leads/public/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              record_type: 'order',
+              channel: 'cart',
+              customer_name: fd.get('customer_name'),
+              customer_phone: fd.get('customer_phone'),
+              note: 'Địa chỉ giao hàng: ' + (fd.get('address') || ''),
+              product_name: cart.map(i => `${i.name} (x${i.qty})`).join(', '),
+              quantity: cart.reduce((s, x) => s + (x.qty || 1), 0),
+              total_amount: subtotal + ship,
+              items: cart
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || `Không thể gửi đơn hàng (HTTP ${res.status}).`);
+          const msg = data.message || `Đặt hàng thành công! Mã đơn: ${data.code}`;
+          orderCompleted = true;
+          window.TL_HELPERS.saveCart([]);
+          e.target.reset();
+          renderCart();
+          showCheckoutFeedback(msg, false);
+          window.TL_HELPERS.showToast(msg);
+        } catch (err) {
+          const errMsg = err && err.message ? err.message : 'Kết nối máy chủ thất bại. Vui lòng thử lại sau.';
+          showCheckoutFeedback(`Lỗi đặt hàng: ${errMsg}`, true);
+          window.TL_HELPERS.showToast(`Lỗi đặt hàng: ${errMsg}`);
+          if (btn) btn.disabled = false;
+        } finally {
+          if (btn) btn.textContent = 'ĐẶT HÀNG NGAY';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tra cứu đơn hàng &amp; Booking Tour | Ulife.vn</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/global.css" />
+  <style>
+    .track-wrap { max-width: 780px; margin: 16px auto 56px; border: 1px solid var(--tl-border-light); border-radius: 8px; padding: 32px; background: #fff; }
+    .track-form { display: flex; gap: 12px; margin: 18px 0 28px; }
+    .track-form input { flex: 1; height: 42px; padding: 0 14px; border: 1px solid var(--tl-border-muted); border-radius: 4px; font-size: 13.5px; }
+    .track-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; background: var(--tl-bg-cream); padding: 20px; border-radius: 6px; text-align: center; }
+    .track-step strong { display: block; font-size: 13px; color: var(--tl-red); margin-bottom: 4px; }
+    .track-step span { font-size: 12px; color: var(--tl-text-secondary); }
+  </style>
+</head>
+<body>
+  <div id="tl-header-root"></div>
+  <main class="tl-container">
+    <nav class="tl-breadcrumb">
+      <a href="index.html">Trang chủ</a><span class="sep">|</span>
+      <span class="current">Tra cứu đơn hàng</span>
+    </nav>
+    <div class="track-wrap">
+      <h1 style="font-size:20px;font-weight:700;margin-bottom:8px;">TRA CỨU TRẠNG THÁI ĐƠN HÀNG &amp; BOOKING TOUR</h1>
+      <p style="font-size:13px;color:var(--tl-text-secondary);">Nhập mã đơn hàng Ulife hoặc số điện thoại đặt hàng / đặt tour để kiểm tra lộ trình giao vận.</p>
+      <form class="track-form" onsubmit="event.preventDefault(); document.getElementById('track-res').style.display='block'; window.TL_HELPERS.showToast('Đã tìm thấy đơn hàng #UL20261203');">
+        <input type="text" placeholder="Ví dụ: UL20261203 hoặc 09xxxxxxxx" value="UL20261203" required />
+        <button class="tl-btn-primary" type="submit">Kiểm tra</button>
+      </form>
+      <div id="track-res">
+        <div style="font-size:13.5px;margin-bottom:12px;">Đơn hàng <strong>#UL20261203</strong> • Dự kiến giao: <strong>Hôm nay 17:00</strong></div>
+        <div class="track-steps">
+          <div class="track-step"><strong>✓ Đã xác nhận</strong><span>09:15 - 03/12/2026</span></div>
+          <div class="track-step"><strong>✓ Đóng gói xong</strong><span>10:30 - Kho Thái Hà Ulife</span></div>
+          <div class="track-step"><strong>● Đang giao hàng</strong><span>Shipper đang di chuyển</span></div>
+          <div class="track-step"><strong style="color:#8C8C8C">○ Giao thành công</strong><span>Chờ ký nhận</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="tl-footer-root"></div>
+  <script src="scripts/data.js"></script>
+  <script src="scripts/layout.js"></script>
+</body>
+</html>
