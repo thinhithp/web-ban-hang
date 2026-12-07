@@ -29,7 +29,6 @@ jobs:
       - name: Run E2E & Security Tests
         env:
           STORAGE_DRIVER: local
-          DISABLE_RATE_LIMIT: "1"
         run: npm test
 
   build-and-push:

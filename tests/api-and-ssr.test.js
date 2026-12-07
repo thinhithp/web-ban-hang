@@ -307,16 +307,22 @@ async function runTests() {
     assert.equal(health.data.ok, true);
     assert.equal(health.data.status, 'healthy');
 
-    // Rate limiter unit verification
-    const { createRateLimiter } = require('../server/security');
-    const limiter = createRateLimiter({ windowMs: 60_000, max: 2 });
-    let lastStatus = 200;
-    const mockRes = { setHeader() {}, status(s) { lastStatus = s; return { json() {} }; } };
-    limiter({ ip: '10.0.0.1' }, mockRes, () => {});
-    limiter({ ip: '10.0.0.1' }, mockRes, () => {});
-    assert.equal(lastStatus, 200);
-    limiter({ ip: '10.0.0.1' }, mockRes, () => {});
-    assert.equal(lastStatus, 429, '3rd request above max=2 must return 429');
+    // Rate limiter unit verification (always test regardless of outer DISABLE_RATE_LIMIT)
+    const prevDisableRl = process.env.DISABLE_RATE_LIMIT;
+    delete process.env.DISABLE_RATE_LIMIT;
+    try {
+      const { createRateLimiter } = require('../server/security');
+      const limiter = createRateLimiter({ windowMs: 60_000, max: 2 });
+      let lastStatus = 200;
+      const mockRes = { setHeader() {}, status(s) { lastStatus = s; return { json() {} }; } };
+      limiter({ ip: '10.0.0.1' }, mockRes, () => {});
+      limiter({ ip: '10.0.0.1' }, mockRes, () => {});
+      assert.equal(lastStatus, 200);
+      limiter({ ip: '10.0.0.1' }, mockRes, () => {});
+      assert.equal(lastStatus, 429, '3rd request above max=2 must return 429');
+    } finally {
+      if (prevDisableRl !== undefined) process.env.DISABLE_RATE_LIMIT = prevDisableRl;
+    }
     console.log('   ✓ Security hardening, rate limiter, pagination & cache invalidation passed!');
 
     console.log('7. Testing Google Drive Storage Driver (Upload -> Proxy Stream -> Backup -> Sync Delete)...');
