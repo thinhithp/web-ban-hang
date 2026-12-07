@@ -297,10 +297,15 @@ async function runTests() {
     assert.ok(pagedProds.data.pagination.total >= 2);
     assert.ok(pagedProds.data.pagination.totalPages >= 1);
 
-    // Auth config endpoint
+    // Auth config & healthcheck endpoints
     const authCfg = await req('/api/auth/config');
     assert.equal(authCfg.status, 200);
     assert.equal(typeof authCfg.data.showDemoAccounts, 'boolean');
+
+    const health = await req('/api/health');
+    assert.equal(health.status, 200);
+    assert.equal(health.data.ok, true);
+    assert.equal(health.data.status, 'healthy');
 
     // Rate limiter unit verification
     const { createRateLimiter } = require('../server/security');

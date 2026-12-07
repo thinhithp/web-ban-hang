@@ -1,0 +1,29 @@
+services:
+  ulife-cms:
+    image: ghcr.io/thinhithp/web-ban-hang:latest
+    container_name: ulife-cms
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: "3080"
+      NODE_OPTIONS: "--max-old-space-size=128"
+    mem_limit: 192m
+    memswap_limit: 256m
+    cpus: "0.50"
+    ports:
+      - "127.0.0.1:3080:3080"
+    volumes:
+      - ./data:/app/data
+    networks:
+      - stack_app_net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  stack_app_net:
+    external: true

@@ -1,0 +1,16 @@
+.git
+.github
+.gitignore
+node_modules
+.env
+.env.*
+data
+uploads
+exports
+tests
+README.md
+FIGMA_PACKAGING_PROMPT.md
+docker-compose.yml
+*.log
+.DS_Store
+Thumbs.db

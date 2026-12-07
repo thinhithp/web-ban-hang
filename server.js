@@ -36,10 +36,27 @@ function createApp(customDbPath, options = {}) {
   const drive = options.drive !== undefined ? options.drive : createDriveStorage();
 
   const app = express();
+  app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(securityHeaders);
   app.use(express.json({ limit: '10mb' }));
   app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+  // Lightweight Healthcheck for Docker, CI/CD & Uptime Kuma
+  app.get('/api/health', (_req, res) => {
+    try {
+      db.prepare('SELECT 1').get();
+      res.json({
+        ok: true,
+        status: 'healthy',
+        service: 'ulife-cms',
+        storage: drive ? drive.getStatus().driver : 'local',
+        uptimeSec: Math.floor(process.uptime())
+      });
+    } catch (err) {
+      res.status(503).json({ ok: false, status: 'unhealthy', error: err.message });
+    }
+  });
 
   // Static media & exports
   app.use('/uploads', express.static(UPLOADS_DIR, { maxAge: '1d' }));
